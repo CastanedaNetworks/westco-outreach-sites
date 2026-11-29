@@ -1,0 +1,799 @@
+<!doctype html><html><head>
+<meta name="robots" content="noindex,nofollow" /><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Clinic English Homepage Preview</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Mulish:wght@400;600;700;800&display=swap">
+<style>
+/* LAYOUT: classic medical-practice homepage flow (utility bar, photo hero, stat band, trust strip,
+   split intro, treatment grid, doctor feature, video band, pillars, journey, stories, guides, form, footer).
+   Single light theme on purpose: bright clinical white with an ocean blue and a deep navy. */
+:root{
+  color-scheme:light;
+  --white:#FFFFFF;
+  --mist:#F1F5F8;      /* grey section ground */
+  --ink:#0E1F2E;       /* text */
+  --muted:#4D6070;
+  --line:#D9E2E9;
+  --blue:#0B7FB8;      /* primary: buttons, utility bar, stat band */
+  --blue-dk:#086393;
+  --navy:#0A1C2C;      /* dark bands */
+  --on-dark:#E8F0F6;
+  --on-dark-muted:#9DB3C4;
+  --sky:#7CCBEF;       /* accent on dark */
+  --photo:#C9D6DF;     /* light photo frames */
+  --photo-ink:#3E5566;
+  --head:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Mulish",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --gut:max(clamp(16px,4vw,48px),env(safe-area-inset-left,0px));
+  --gutR:max(clamp(16px,4vw,48px),env(safe-area-inset-right,0px));
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--white);color:var(--ink);font:400 16.5px/1.7 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:20;background:var(--white)}
+h1,h2,h3,h4{font-family:var(--head);font-weight:700;text-transform:uppercase;letter-spacing:.01em;line-height:1.02;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4vw,48px)}
+h3{font-size:clamp(22px,2vw,26px);letter-spacing:.02em}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-left:var(--gut);padding-right:var(--gutR)}
+.sec{padding-block:clamp(64px,8vw,112px)}
+.eyebrow{font:600 15px/1.3 var(--head);letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+.center{text-align:center}
+.intro{color:var(--muted);max-width:46em}
+.center .intro{margin-inline:auto}
+
+/* placeholders */
+.ph{font-weight:700;color:var(--blue-dk);border:1px dashed currentColor;background:rgba(11,127,184,.07);border-radius:3px;padding:0 .35em;white-space:nowrap}
+.ph.w{white-space:normal}
+.dark .ph,.ubar .ph,.stats .ph,.hero .ph{color:var(--sky);background:rgba(124,203,239,.10)}
+.cf{font:700 10px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--blue-dk);border:1px dashed currentColor;border-radius:3px;padding:3px 5px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.dark .cf{color:var(--sky)}
+body.clean .ph{border-color:transparent;background:none;color:inherit;padding:0;font-weight:inherit}
+body.clean .cf{display:none}
+
+/* preview bar */
+.pbar{background:#1B2B38;color:#E8F0F6;font:600 12.5px/1.4 var(--body)}
+.pbar .wrap{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding-block:8px}
+.pbar button{font:700 12px var(--body);color:#E8F0F6;background:transparent;border:1px solid #6E8496;border-radius:3px;padding:6px 10px;cursor:pointer}
+.pbar button[aria-pressed="true"]{background:#E8F0F6;color:#1B2B38;border-color:#E8F0F6}
+
+/* utility bar */
+.ubar{background:var(--blue);color:#fff}
+.ubar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;padding-block:12px}
+.ubar .promo{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-weight:600}
+.ubar .promo a{background:#fff;color:var(--blue-dk);text-decoration:none;font-weight:700;font-size:14px;padding:8px 16px;border-radius:2px}
+.ubar .tel{font:600 21px/1 var(--head);letter-spacing:.03em;display:flex;align-items:center;gap:10px}
+.ubar .lang{font:700 13px var(--body);letter-spacing:.06em}
+.ubar .lang span{opacity:.7}
+
+/* header */
+.hdr{position:sticky;top:env(safe-area-inset-top,0px);z-index:15;background:var(--white);box-shadow:0 1px 0 var(--line);transition:box-shadow .3s}
+.hdr.scrolled{box-shadow:0 8px 24px rgba(10,28,44,.08)}
+.hdr .wrap{display:flex;align-items:center;gap:24px;padding-block:18px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto;min-width:0}
+.logo .box{flex:none;width:52px;height:52px;border:2px solid var(--ink);display:grid;place-items:center;font:700 22px/1 var(--head);color:var(--blue)}
+.logo .t{display:grid;line-height:1.05}
+.logo .t small{font:600 11px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.logo .t b{font:600 21px var(--head);letter-spacing:.06em;text-transform:uppercase}
+.menu{display:flex;gap:26px;align-items:center}
+.menu a{font:700 13.5px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;padding:10px 0;display:flex;align-items:center;gap:6px}
+.menu a svg{transition:transform .2s}
+.menu a:hover{color:var(--blue)}
+.menu a:hover svg{transform:translateY(2px)}
+.burger{display:none;width:46px;height:46px;border:1px solid var(--line);background:var(--white);border-radius:3px;cursor:pointer;place-items:center}
+.drawer{display:none;border-top:1px solid var(--line);background:var(--white)}
+.drawer.open{display:block}
+.drawer nav{display:grid;padding-block:8px 18px}
+.drawer a{font:700 14px var(--body);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:14px 0;border-bottom:1px solid var(--line)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;font:700 15px/1 var(--body);letter-spacing:.02em;text-decoration:none;border-radius:2px;border:2px solid transparent;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s,transform .2s}
+.btn.pri{background:var(--blue);color:#fff}
+.btn.pri:hover{background:var(--blue-dk);transform:translateY(-1px)}
+.btn.out{border-color:currentColor;color:inherit;background:transparent}
+.btn.out:hover{background:#fff;color:var(--navy);border-color:#fff}
+.btn.ghost{border-color:var(--blue);color:var(--blue)}
+.btn.ghost:hover{background:var(--blue);color:#fff}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+
+/* photo frames */
+.shot{position:relative;margin:0;background:var(--photo);color:var(--photo-ink);overflow:hidden;max-width:100%;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(160deg,rgba(255,255,255,.35),transparent 60%)}
+.shot .tag{position:absolute;top:18px;left:20px;right:20px;font:700 11px/1.3 var(--body);letter-spacing:.14em;text-transform:uppercase}
+.shot .brief{position:absolute;left:20px;right:20px;bottom:18px;font-size:13.5px;line-height:1.5;max-width:36ch}
+.shot svg.cam{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);opacity:.45}
+.r43{aspect-ratio:4/3}.r34{aspect-ratio:3/4}.r11{aspect-ratio:1/1}.r169{aspect-ratio:16/9}.r32{aspect-ratio:3/2}
+
+/* hero */
+.hero{position:relative;color:#fff;background:#13283A;overflow:hidden;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(80% 120% at 85% 40%,#2C5470 0%,#183247 45%,#0A1C2C 100%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,17,27,.82) 0%,rgba(6,17,27,.45) 55%,rgba(6,17,27,.1) 100%);pointer-events:none}
+.hero .wrap{position:relative;z-index:1;min-height:clamp(520px,72vh,680px);display:grid;align-items:center;padding-block:72px 110px}
+.hero h1{font-size:clamp(40px,6vw,72px);line-height:.98;max-width:12.5em}
+.hero p.sub{font-size:clamp(17px,1.5vw,19px);max-width:33em;margin:26px 0 34px;color:#D9E6EF}
+.hero .acts{display:flex;flex-wrap:wrap;gap:14px}
+.hero .shotnote{position:absolute;right:var(--gutR);bottom:28px;z-index:1;max-width:330px;font-size:12.5px;line-height:1.5;color:#B9CCDA;border-left:2px solid var(--sky);padding-left:12px}
+.hero .shotnote b{display:block;font:700 11px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--sky);margin-bottom:4px}
+.hero .lines{position:absolute;right:-6%;top:8%;width:58%;height:84%;z-index:0;opacity:.5}
+.hero .lines path{fill:none;stroke:#7CCBEF;stroke-width:1.2}
+.hero .lines path.d{stroke-dasharray:4 7;animation:fly 14s linear infinite}
+@keyframes fly{to{stroke-dashoffset:-220}}
+
+/* stat band */
+.stats{background:var(--blue);color:#fff}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));text-align:center}
+.stat{padding:30px 12px;border-left:1px solid rgba(255,255,255,.25);display:grid;gap:6px}
+.stat:first-child{border-left:0}
+.stat .n{font:700 clamp(38px,4vw,52px)/1 var(--head)}
+.stat .n .ph{font-size:.55em;vertical-align:.3em}
+.stat .l{font:700 12.5px/1.4 var(--body);letter-spacing:.14em;text-transform:uppercase;opacity:.92}
+
+/* trust strip */
+.trust{border-bottom:1px solid var(--line)}
+.trust .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:18px clamp(24px,5vw,64px);padding-block:30px}
+.badge{display:flex;align-items:center;gap:10px;color:#6E8293;font:700 13px/1.25 var(--body);letter-spacing:.06em;text-transform:uppercase}
+.badge i{flex:none;width:44px;height:44px;border:1.5px dashed #9BB0BF;border-radius:50%;display:grid;place-items:center;font:700 10px var(--body);color:#8BA0B0;font-style:normal}
+.badge.real i{border-style:solid;border-color:var(--blue);color:var(--blue)}
+
+/* split */
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,88px);align-items:center}
+.split.rev{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.stack{display:grid;gap:18px;align-content:start;min-width:0}
+.stack p{color:var(--muted)}
+.rule{width:64px;height:3px;background:var(--blue)}
+
+/* treatments grid */
+.mist{background:var(--mist)}
+.tgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:48px}
+.tile{background:var(--white);text-decoration:none;display:flex;flex-direction:column;box-shadow:0 1px 0 var(--line);transition:transform .25s,box-shadow .25s}
+.tile:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(10,28,44,.10)}
+.tile .shot{aspect-ratio:4/3}
+.tile .tb{padding:22px 22px 24px;display:grid;gap:8px;flex:1;align-content:start}
+.tile .loc{font:700 12px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.tile p{font-size:15px;color:var(--muted)}
+.tile .more{margin-top:auto;padding-top:10px;font:700 13px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--blue);display:flex;align-items:center;gap:8px}
+.tile .more span{transition:transform .25s}.tile:hover .more span{transform:translateX(4px)}
+.tile.cta{background:var(--navy);color:var(--on-dark);justify-content:center;padding:30px 26px;gap:16px}
+.tile.cta p{color:var(--on-dark-muted)}
+.conds{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:36px;align-items:center}
+.conds b{font:700 13px var(--body);letter-spacing:.12em;text-transform:uppercase;margin-right:6px}
+.chip{border:1px solid var(--line);background:var(--white);padding:8px 14px;border-radius:999px;font-size:14px;font-weight:600}
+
+/* doctor */
+.doc-sub{font:600 17px/1.4 var(--head);letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+.creds{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.cred{border:1px solid var(--line);padding:10px 14px;font-size:14px;display:grid;gap:2px}
+.cred small{font:700 11px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.doc-acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+
+/* dark video band */
+.dark{background:var(--navy);color:var(--on-dark)}
+.dark .intro,.dark p{color:var(--on-dark-muted)}
+.dark .eyebrow{color:var(--sky)}
+.video{position:relative;margin:44px auto 0;max-width:980px;aspect-ratio:16/9;background:#05111B;border:1px solid #1E3447;display:grid;place-items:center;overflow:hidden}
+.video::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 50% 45%,#16334A,transparent 70%)}
+.play{position:relative;width:86px;height:86px;border-radius:50%;background:var(--blue);display:grid;place-items:center;box-shadow:0 0 0 0 rgba(11,127,184,.5);animation:pulse 2.6s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 22px rgba(11,127,184,0)}100%{box-shadow:0 0 0 0 rgba(11,127,184,0)}}
+.video .vnote{position:absolute;left:24px;right:24px;bottom:20px;font-size:13.5px;color:var(--on-dark-muted);text-align:center}
+.video .vtag{position:absolute;top:18px;left:22px;font:700 11px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--sky)}
+
+/* pillars */
+.pillars{display:grid;gap:30px}
+.pillar{display:grid;gap:8px;padding-left:22px;border-left:3px solid var(--blue)}
+.pillar h3{color:var(--blue)}
+.pillar p{color:var(--muted)}
+.map{width:100%;height:auto;display:block;background:var(--mist);border:1px solid var(--line)}
+.map .cty{font:700 13px var(--body);fill:var(--ink);paint-order:stroke;stroke:var(--mist);stroke-width:5px;stroke-linejoin:round}
+.map .lbl{font:700 10px var(--body);letter-spacing:.08em;fill:var(--muted);paint-order:stroke;stroke:var(--mist);stroke-width:5px;stroke-linejoin:round}
+.mapcap{font-size:13px;color:var(--muted);margin-top:10px}
+
+/* journey */
+.steps{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;counter-reset:s}
+.step{counter-increment:s;background:var(--white);padding:28px 24px;border-top:4px solid var(--blue);display:grid;gap:10px;align-content:start}
+.step::before{content:"Step " counter(s);font:700 15px var(--head);letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+.step p{color:var(--muted);font-size:15px}
+
+/* stories band */
+.stories{position:relative;color:#fff;text-align:center;background:#163347;overflow:hidden;
+  background-image:radial-gradient(70% 140% at 20% 100%,#2A5874,transparent 60%),radial-gradient(60% 120% at 90% 0%,#1D4560,transparent 60%)}
+.stories::after{content:"";position:absolute;inset:0;background:rgba(6,17,27,.45)}
+.stories .wrap{position:relative;z-index:1;display:grid;gap:18px;justify-items:center}
+.stories p{color:#D2E1EC;max-width:40em}
+.stories .shotnote{font-size:12.5px;color:#A9C1D2;margin-top:6px}
+
+/* testimonials */
+.vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:44px}
+.vid{display:grid;gap:12px}
+.vid .frame{position:relative;aspect-ratio:16/9;background:var(--navy);display:grid;place-items:center}
+.vid .frame .play{width:64px;height:64px;animation:none}
+.vid .cap{font-size:14px;color:var(--muted)}
+
+/* locations */
+.locs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:44px}
+.loccard{background:var(--white);border:1px solid var(--line);display:flex;flex-direction:column}
+.loccard .lb{padding:26px;display:grid;gap:14px}
+.loccard dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px;font-size:15px}
+.loccard dt{font:700 12px/1.9 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+.loccard dd{margin:0;color:var(--muted)}
+
+/* guides */
+.guides{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:44px}
+.guide{display:grid;gap:14px;text-decoration:none;align-content:start}
+.guide .shot{aspect-ratio:3/2}
+.guide h4{font-size:21px;line-height:1.12;transition:color .2s}
+.guide:hover h4{color:var(--blue)}
+.guide small{font:700 12px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+/* faq */
+details{border-bottom:1px solid var(--line)}
+details:first-child{border-top:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:20px 40px 20px 0;font:700 17px/1.4 var(--body);position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:8px;top:50%;width:12px;height:12px;margin-top:-9px;border-right:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(45deg);transition:transform .25s}
+details[open] summary::after{transform:rotate(225deg);margin-top:-3px}
+details p{color:var(--muted);padding:0 40px 22px 0;max-width:46em}
+
+/* form */
+.formcard{background:var(--white);color:var(--ink);padding:clamp(22px,3vw,38px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.full{grid-column:1/-1}
+label{display:block;font:700 12px/1.4 var(--body);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+input,select,textarea{width:100%;font:400 16px var(--body);color:var(--ink);background:var(--mist);border:1px solid var(--line);border-radius:2px;padding:11px 12px;min-height:48px}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:0;background:var(--white)}
+.okrow{display:flex;gap:10px;align-items:flex-start;font:400 14px/1.5 var(--body);letter-spacing:0;text-transform:none;color:var(--muted)}
+.okrow input{width:18px;height:18px;min-height:18px;margin-top:2px;flex:none;accent-color:var(--blue)}
+.sent{background:var(--mist);border-left:3px solid var(--blue);padding:14px 16px;font-size:14.5px}
+.contact{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:16px}
+.contact li{display:grid;gap:2px}
+.contact small{font:700 12px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--sky)}
+.contact span{font-size:17px;color:var(--on-dark)}
+
+/* footer */
+footer{background:var(--white);border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px;padding-block:56px}
+footer h4{font-size:18px;letter-spacing:.08em;color:var(--ink);margin-bottom:14px}
+footer .col{display:grid;gap:9px;align-content:start}
+footer a{text-decoration:none}footer a:hover{color:var(--blue)}
+.fbar{background:var(--blue);color:#fff;font-size:13.5px}
+.fbar .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;padding-block:14px}
+.disc{font-size:13px;line-height:1.6;padding-block:22px;border-top:1px solid var(--line)}
+
+.dock{display:none}
+
+@media (max-width:1060px){
+  .menu{display:none}
+  .burger{display:grid}
+  .hdr .btn{display:none}
+  .tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat:nth-child(3){border-left:0}
+  .stat:nth-child(n+3){border-top:1px solid rgba(255,255,255,.25)}
+  .fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero .shotnote{display:none}
+}
+@media (max-width:760px){
+  body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
+  .split,.split.rev,.vids,.locs,.guides,.formcard{grid-template-columns:minmax(0,1fr)}
+  .split .shot{max-width:520px}
+  .ubar .promo span.txt{font-size:14px}
+  .ubar .tel{font-size:19px}
+  .hero .wrap{min-height:0;padding-block:56px 64px}
+  .hero .lines{width:100%;right:-30%;opacity:.3}
+  .dock{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:15;gap:10px;background:var(--white);box-shadow:0 -6px 20px rgba(10,28,44,.12);padding:12px var(--gutR) calc(12px + env(safe-area-inset-bottom,0px)) var(--gut);transition:transform .3s}
+  .dock .btn{flex:1;min-height:48px;padding:0 14px}
+  .dock.away{transform:translateY(110%)}
+  .logo .t b{font-size:18px}
+}
+@media (max-width:480px){
+  .tgrid,.steps,.fgrid{grid-template-columns:minmax(0,1fr)}
+  .stats .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .stat{padding:22px 8px}
+  .loccard dl{grid-template-columns:minmax(0,1fr)}
+  .loccard dt{line-height:1.2;margin-top:6px}
+  .ubar .promo a{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+
+<style>
+/* v4 additions: real Oxy Regen photos and logo */
+.shot img,.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.shot.real{background:var(--photo)}
+.shot .credit{position:absolute;left:12px;bottom:10px;font:700 10.5px/1.3 var(--body);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:rgba(10,28,44,.62);padding:5px 8px;border-radius:2px}
+body.clean .shot .credit{display:none}
+.hero img.bg{z-index:0;object-position:60% 40%}
+.hero::after{z-index:0;background:linear-gradient(90deg,rgba(6,17,27,.9) 0%,rgba(6,17,27,.7) 50%,rgba(6,17,27,.35) 100%)}
+.hero .lines{z-index:0}
+.hero .shotnote{z-index:1}
+.logo img{height:54px;width:auto;display:block}
+.logo .t small{white-space:nowrap}
+.tagline{font:600 15px/1.3 var(--head);letter-spacing:.2em;text-transform:uppercase;color:var(--sky);margin-bottom:18px}
+.tile .shot.real img{transition:transform .5s}
+.tile:hover .shot.real img{transform:scale(1.04)}
+.tile .price{font:700 13px/1.4 var(--body);color:var(--ink)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:center;margin-top:30px;color:var(--muted);font-size:15px}
+/* chamber specs */
+.spec{background:var(--navy);color:var(--on-dark);padding:clamp(24px,3vw,40px);display:grid;gap:20px}
+.spec h3{color:#fff}
+.spec dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0}
+.spec dt,.spec dd{padding:12px 0;border-top:1px solid #1E3447;margin:0}
+.spec dt{font:700 12px/1.6 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--sky);padding-right:22px}
+.spec dd{color:var(--on-dark)}
+.spec .ph,.spec .cf{color:var(--sky)}
+/* pricing */
+.prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:44px;max-width:900px;margin-inline:auto}
+.pcard{background:var(--white);border-top:4px solid var(--blue);padding:30px 28px;display:grid;gap:10px;align-content:start}
+.pcard .dose{font:700 13px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+.pcard .mxn{font:700 clamp(40px,4.4vw,54px)/1 var(--head)}
+.pcard .mxn small{font-size:.42em;letter-spacing:.06em;margin-left:6px;color:var(--muted)}
+.pcard .usd{font-weight:700}
+.pcard p{color:var(--muted);font-size:15px}
+.incl{max-width:900px;margin:28px auto 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.incl div{display:grid;gap:8px;align-content:start}
+.incl h4{font-size:19px;letter-spacing:.06em}
+.incl ul{margin:0;padding-left:18px;color:var(--muted);font-size:15px;display:grid;gap:4px}
+.pnote{max-width:900px;margin:22px auto 0;font-size:13.5px;color:var(--muted);text-align:center}
+.wa{display:grid;gap:2px;text-decoration:none}
+.wa:hover span{text-decoration:underline}
+.social{display:flex;gap:14px;flex-wrap:wrap}
+@media (max-width:760px){
+  .prices,.incl{grid-template-columns:minmax(0,1fr)}
+  .logo img{height:44px}
+  .logo .t{display:none}
+}
+@media (max-width:480px){
+  .spec dl{grid-template-columns:minmax(0,1fr)}
+  .spec dt{border-top:1px solid #1E3447;padding-bottom:0}
+  .spec dd{border-top:0;padding-top:2px}
+}
+</style>
+
+<div class="pbar">
+  <div class="wrap">
+    <span>Oxy Regen English homepage preview by Castaneda Networks. Photos and facts come from oxyregen.com.mx and the clinic's flyers. Dashed boxes still need the clinic's confirmation.</span>
+    <button id="phToggle" type="button" aria-pressed="true">Highlight placeholders</button>
+  </div>
+</div>
+
+<div class="ubar">
+  <div class="wrap">
+    <div class="promo"><span class="txt">Hyperbaric oxygen in Guadalajara · IV and stem cell therapy in Tijuana</span><a href="#treatments">See treatments</a></div>
+    <span class="lang">EN <span>/ ES</span></span>
+    <div class="tel"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg><span>+52 33 3630 9000</span></div>
+  </div>
+</div>
+
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Oxy Regen home">
+      <img src="img/logo-navy.png" alt="Oxy Regen" width="92" height="54">
+      <span class="t"><small>Regenerative medicine</small><small style="color:var(--muted)">Guadalajara · Tijuana</small></span>
+    </a>
+    <nav class="menu" aria-label="Main">
+      <a href="#treatments">Treatments <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+      <a href="#stemcells">Stem cells</a>
+      <a href="#travel">Patient travel <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+      <a href="#locations">Locations</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn pri" href="#book">Request consultation</a>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Open menu"><svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><path d="M0 1h22M0 8h22M0 15h22" stroke="currentColor" stroke-width="2"/></svg></button>
+  </div>
+  <div class="drawer" id="drawer">
+    <div class="wrap"><nav aria-label="Mobile">
+      <a href="#treatments">Treatments</a><a href="#chamber">Hyperbaric chamber</a><a href="#stemcells">Stem cell program</a><a href="#travel">Patient travel</a><a href="#locations">Locations</a><a href="#faq">FAQ</a><a href="#book">Request consultation</a>
+    </nav></div>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <img class="bg" src="img/lounge.jpg" alt="">
+  <svg class="lines" viewBox="0 0 600 500" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M40 60 C 320 70, 560 220, 520 470" class="d"/>
+    <path d="M40 60 L 90 140 L 110 260"/>
+    <path d="M10 200 H 600" style="stroke-dasharray:2 8;opacity:.6"/>
+  </svg>
+  <div class="wrap">
+    <div>
+      <p class="tagline">Regeneration · Repair · Whole-body wellness</p>
+      <h1>Hyperbaric and regenerative medicine in Mexico, a short trip from California</h1>
+      <p class="sub">Oxy Regen offers hyperbaric oxygen therapy, personalized IV therapy and mesenchymal stem cell treatment at two clinics: Guadalajara, and Tijuana's Zona Río, just across the border from San Diego.</p>
+      <div class="acts">
+        <a class="btn pri" href="#book">Schedule consultation</a>
+        <a class="btn out" href="#book">Message us on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+  <p class="shotnote"><b>Photo · Tijuana IV lounge</b>From the clinic's own flyer. Swap in the full-resolution original before launch.</p>
+</section>
+
+<section class="stats" aria-label="Clinic figures">
+  <div class="wrap">
+    <div class="stat"><span class="n">2,000+</span><span class="l">Patients treated</span></div>
+    <div class="stat"><span class="n">5+</span><span class="l">Years of experience</span></div>
+    <div class="stat"><span class="n">60+</span><span class="l">Conditions seen</span></div>
+    <div class="stat"><span class="n">2</span><span class="l">Clinics in Mexico</span></div>
+  </div>
+</section>
+
+<section class="trust" aria-label="Licenses and affiliations">
+  <div class="wrap">
+    <span class="badge real"><i>MX</i>Licensed by<br>COFEPRIS</span>
+    <span class="badge real"><i>3 ATA</i>Multiplace<br>hyperbaric chamber</span>
+    <span class="badge real"><i>O₂</i>100% medical-<br>grade oxygen</span>
+    <span class="badge"><i>logo</i><span class="ph w">Medical association</span></span>
+    <span class="badge"><i>logo</i><span class="ph w">Lab or cell source certification</span></span>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap split">
+    <figure class="shot real r11">
+      <img src="img/chamber.jpg" alt="Oxy Regen's multiplace hyperbaric chamber, with a staff member at the reception desk" loading="lazy">
+      <span class="credit">Clinic photo · oxyregen.com.mx</span>
+    </figure>
+    <div class="stack">
+      <div class="eyebrow">Welcome to Oxy Regen</div>
+      <h2>Regenerative care, close to home</h2>
+      <div class="rule"></div>
+      <p>Oxy Regen is a regenerative medicine center with two clinics in Mexico. In Guadalajara we run a multiplace hyperbaric chamber alongside IV therapy and specialized diabetic foot care. In Tijuana, our infusion lounge offers personalized IV therapy and our mesenchymal stem cell program.<span class="cf">confirm services by clinic</span></p>
+      <p>Every patient starts with an evaluation. If a treatment fits your case, you get a written plan; if it doesn't, our doctors will tell you plainly. All treatments are performed in Mexico under COFEPRIS sanitary licensing, with staff who speak English.<span class="cf">confirm</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec mist" id="treatments">
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow">Treatments</div>
+      <h2 style="margin-top:10px">What brings you to us?</h2>
+      <p class="intro" style="margin-top:16px">Choose a treatment to see where it's offered, what's involved and how to plan your visit.</p>
+    </div>
+    <div class="tgrid">
+      <a class="tile" href="#chamber">
+        <figure class="shot real"><img src="img/interior.jpg" alt="Inside the hyperbaric chamber: a padded stretcher and seats" loading="lazy"></figure>
+        <div class="tb"><span class="loc">Guadalajara</span><h3>Hyperbaric oxygen</h3><p>Breathe 100% medical oxygen in a pressurized multiplace chamber. Sessions last about an hour.</p><span class="more">Inside the chamber <span>→</span></span></div>
+      </a>
+      <a class="tile" href="#stemcells">
+        <figure class="shot"><span class="tag">Photo · 4:3</span><p class="brief">Close-up of an IV bag and line in the Tijuana lounge, no faces.</p></figure>
+        <div class="tb"><span class="loc">Tijuana<span class="cf">GDL too?</span></span><h3>Stem cell therapy</h3><p>Mesenchymal stem cells by IV, with ozone therapy and NAD+, after a blood panel.</p><p class="price">From MXN $40,000 (about US$2,200)</p><span class="more">See the program <span>→</span></span></div>
+      </a>
+      <a class="tile" href="#book">
+        <figure class="shot real"><img src="img/lounge.jpg" alt="Oxy Regen's Tijuana IV lounge with recliners and IV stands" loading="lazy" style="object-position:30% 50%"></figure>
+        <div class="tb"><span class="loc">Tijuana · Guadalajara</span><h3>IV therapy</h3><p>Drips tailored to you, built from vitamins, minerals, amino acids and antioxidants such as vitamin C, B12, glutathione and NAD+. 30 to 60 minutes.</p><span class="more">Learn more <span>→</span></span></div>
+      </a>
+      <a class="tile" href="#book">
+        <figure class="shot"><span class="tag">Photo · 4:3</span><p class="brief">A clinician examining a patient's foot, gloved hands, bright exam room.</p></figure>
+        <div class="tb"><span class="loc">Guadalajara</span><h3>Diabetic foot and wound care</h3><p>Prevention, treatment and follow-up of foot wounds in people with diabetes, plus post-surgical and chronic wound care.</p><span class="more">Learn more <span>→</span></span></div>
+      </a>
+    </div>
+    <div class="conds"><b>Conditions our doctors evaluate</b><span class="chip">Diabetic foot ulcers</span><span class="chip">Slow-healing wounds</span><span class="chip">Post-surgical recovery</span><span class="chip">Burns</span><span class="chip">Sudden hearing loss</span><span class="chip">Back and joint pain</span><span class="chip">Fibromyalgia</span></div>
+    <div class="cta-row">Not sure where to start? <a class="btn ghost" href="#book">Talk to a doctor first</a></div>
+  </div>
+</section>
+
+<section class="sec" id="chamber">
+  <div class="wrap split rev" style="align-items:start">
+    <div class="stack">
+      <div class="eyebrow">Hyperbaric oxygen therapy · Guadalajara</div>
+      <h2>Inside our multiplace chamber</h2>
+      <div class="rule"></div>
+      <p>During a session you rest inside a pressurized steel chamber and breathe 100% medical-grade oxygen. The added pressure lets more oxygen dissolve into your blood and reach tissue throughout the body.</p>
+      <p>Hyperbaric therapy is commonly used to support wound healing and recovery. Some people also use it as part of a wellness routine. Our team will tell you whether it suits your case and how many sessions make sense.</p>
+      <div class="doc-acts"><a class="btn pri" href="#book">Ask about hyperbaric sessions</a></div>
+    </div>
+    <div class="spec">
+      <h3>The chamber at a glance</h3>
+      <dl>
+        <dt>Type</dt><dd>Multiplace steel chamber</dd>
+        <dt>Seating</dt><dd>One stretcher and four seats</dd>
+        <dt>Pressure</dt><dd>Up to 3 ATA (absolute atmospheres)</dd>
+        <dt>Oxygen</dt><dd>100% medical-grade</dd>
+        <dt>Session</dt><dd>About 1 hour. Watch TV, read or rest.</dd>
+        <dt>Care</dt><dd>Trained staff supervise every session</dd>
+        <dt>Price</dt><dd><span class="ph">Per session and packages</span></dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="sec mist" id="stemcells">
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow">Mesenchymal stem cell program</div>
+      <h2 style="margin-top:10px">Clear pricing, before you travel</h2>
+      <p class="intro" style="margin-top:16px">Two protocols, priced up front. Your doctor reviews your bloodwork and history first and tells you honestly whether stem cell therapy is a reasonable option for you.</p>
+    </div>
+    <div class="prices">
+      <div class="pcard">
+        <span class="dose">1 dose</span>
+        <span class="mxn">$40,000<small>MXN</small></span>
+        <span class="usd">About US$2,200</span>
+        <p>100 million mesenchymal stem cells.<span class="cf">confirm cell count</span></p>
+      </div>
+      <div class="pcard">
+        <span class="dose">2 doses</span>
+        <span class="mxn">$65,000<small>MXN</small></span>
+        <span class="usd">About US$3,600</span>
+        <p>200 million mesenchymal stem cells.<span class="cf">confirm cell count</span></p>
+      </div>
+    </div>
+    <div class="incl">
+      <div><h4>What the protocol includes</h4><ul><li>An IV ozone therapy session</li><li>Mesenchymal stem cells with NAD+, by IV</li><li>Cell source: <span class="ph">clinic to confirm</span></li></ul></div>
+      <div><h4>Before your visit</h4><ul><li>Complete blood count (CBC)</li><li>45-element blood chemistry panel</li><li>Recent results from a US lab are fine<span class="cf">confirm</span></li></ul></div>
+    </div>
+    <p class="pnote">Prices in Mexican pesos from the clinic's current flyer. Dollar amounts are approximate, at about 18 pesos per dollar; your written quote is final.</p>
+  </div>
+</section>
+
+<section class="sec" id="doctor">
+  <div class="wrap split">
+    <figure class="shot r34" aria-label="Photo placeholder: medical director portrait">
+      <span class="tag">Portrait · 3:4</span>
+      <svg class="cam" width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5Z"/></svg>
+      <p class="brief">Medical director, waist up, white coat, in front of the hyperbaric chamber. Warm, natural light.</p>
+    </figure>
+    <div class="stack">
+      <div class="eyebrow">Medical director</div>
+      <h2>Meet Dr. <span class="ph">Last name</span></h2>
+      <div class="doc-sub"><span class="ph">Specialty</span> · <span class="ph">Years</span> years in practice</div>
+      <p><span class="ph w">A short bio in the doctor's own words: training, what they treat, and why they care for patients from the US.</span></p>
+      <div class="creds">
+        <div class="cred"><small>Cédula profesional</small><span class="ph">no.</span></div>
+        <div class="cred"><small>Board certification</small><span class="ph">Council name</span></div>
+        <div class="cred"><small>Medical school</small><span class="ph">School</span></div>
+      </div>
+      <div class="doc-acts">
+        <a class="btn pri" href="#book">Schedule consultation</a>
+        <a class="btn ghost" href="#doctor">Meet the team</a>
+      </div>
+      <p style="font-size:14px">Every doctor's cédula profesional can be looked up in Mexico's public registry of licensed professionals.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark">
+  <div class="wrap center">
+    <div class="eyebrow">Welcome</div>
+    <h2 style="margin-top:10px">See the chamber before you travel</h2>
+    <p class="intro" style="margin-top:16px">A short tour inside the hyperbaric chamber and the Tijuana IV lounge, so you know exactly where you're going and who you'll meet.</p>
+    <div class="video" role="img" aria-label="Video placeholder: clinic tour">
+      <span class="vtag">Video · 16:9 · 60 to 90 seconds</span>
+      <span class="play"><svg width="26" height="28" viewBox="0 0 26 28" aria-hidden="true"><path d="M3 2l21 12L3 26Z" fill="#fff"/></svg></span>
+      <span class="vnote">The clinic's current site already has a video filmed inside the chamber. Re-cut it in English, or add English subtitles.</span>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="travel">
+  <div class="wrap split rev">
+    <div class="stack">
+      <div class="eyebrow">What makes us different</div>
+      <h2>Care that's close, clear and supervised</h2>
+      <div class="pillars" style="margin-top:12px">
+        <div class="pillar"><h3>Evaluation first</h3><p>Every plan starts with a review of your history and, for stem cells, your bloodwork. You hear what a treatment can do, what it can't, and the alternatives.</p></div>
+        <div class="pillar"><h3>Clear pricing</h3><p>Stem cell protocols are priced up front, and you get a written quote before you book any travel.</p></div>
+        <div class="pillar"><h3>Close to home</h3><p>Tijuana is just across the border, about 20 minutes from San Diego, and Guadalajara has nonstop flights from LAX of roughly 3 to 4 hours.</p></div>
+      </div>
+    </div>
+    <div>
+      <svg class="map" viewBox="0 0 360 440" role="img" aria-label="Route diagram: drive from Los Angeles through San Diego to the Tijuana clinic, or fly nonstop from Los Angeles to the Guadalajara clinic.">
+        <line x1="24" y1="170" x2="340" y2="170" stroke="#8AA0B0" stroke-width="1" stroke-dasharray="2 5"/>
+        <text class="lbl" x="336" y="161" text-anchor="end">UNITED STATES</text>
+        <text class="lbl" x="336" y="186" text-anchor="end">MEXICO</text>
+        <path d="M96 52 V92 L128 124 V204" fill="none" stroke="#0E1F2E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M96 52 C 290 56, 330 240, 296 394" fill="none" stroke="#0B7FB8" stroke-width="2.5" stroke-dasharray="7 6"/>
+        <circle cx="96" cy="52" r="6" fill="#fff" stroke="#0E1F2E" stroke-width="2.5"/>
+        <circle cx="128" cy="142" r="5" fill="#fff" stroke="#0E1F2E" stroke-width="2.5"/>
+        <circle cx="128" cy="204" r="11" fill="#0B7FB8" opacity=".18"/><circle cx="128" cy="204" r="7" fill="#0B7FB8"/>
+        <circle cx="296" cy="394" r="11" fill="#0B7FB8" opacity=".18"/><circle cx="296" cy="394" r="7" fill="#0B7FB8"/>
+        <text class="cty" x="84" y="47" text-anchor="end">Los Angeles</text>
+        <text class="cty" x="142" y="147">San Diego</text>
+        <text class="cty" x="114" y="209" text-anchor="end">Tijuana · Zona Río</text>
+        <text class="lbl" x="114" y="224" text-anchor="end">IV · STEM CELLS</text>
+        <text class="cty" x="282" y="399" text-anchor="end">Guadalajara</text>
+        <text class="lbl" x="282" y="414" text-anchor="end">HYPERBARIC · IV · FOOT CARE</text>
+        <text class="lbl" x="142" y="106">ABOUT 2½–3 H BY CAR</text>
+        <text class="lbl" x="146" y="290">NONSTOP LAX → GDL</text>
+        <text class="lbl" x="146" y="304">ROUGHLY 3–4 H</text>
+      </svg>
+      <p class="mapcap">Diagram, not to scale. From San Diego you can also walk the Cross Border Xpress bridge to Tijuana airport for flights to Guadalajara.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec mist">
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow">How it works</div>
+      <h2 style="margin-top:10px">From your first message to your follow-up</h2>
+    </div>
+    <ol class="steps">
+      <li class="step"><h3>Message us</h3><p>Fill out the form or WhatsApp the clinic you'd like to visit. We reply in English within <span class="ph">hours</span>.</p></li>
+      <li class="step"><h3>Evaluation<span class="cf">confirm video</span></h3><p>Share your history and, for stem cell therapy, a recent CBC and chemistry panel. Ask anything.</p></li>
+      <li class="step"><h3>Plan and quote</h3><p>A written plan with dates, what's included and the cost. Stem cell protocols start at MXN $40,000, about US$2,200.</p></li>
+      <li class="step"><h3>Visit and follow-up<span class="cf">confirm</span></h3><p>We help you time the trip, then check in on WhatsApp after you're home.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec stories">
+  <div class="wrap">
+    <div class="eyebrow" style="color:var(--sky)">Patient stories</div>
+    <h2>Real patients, in their own words</h2>
+    <p>Read why patients chose Oxy Regen and what their visit was like. Every story is shared with the patient's written consent.</p>
+    <a class="btn pri" href="#stories">Read patient stories</a>
+    <p class="shotnote">Background photo: Tijuana's Zona Río or Guadalajara at golden hour, darkened for the text.</p>
+  </div>
+</section>
+
+<section class="sec" id="stories">
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow">See what patients say</div>
+      <h2 style="margin-top:10px">Patient testimonials</h2>
+    </div>
+    <div class="vids">
+      <div class="vid">
+        <div class="frame" role="img" aria-label="Video placeholder: patient testimonial"><span class="play"><svg width="20" height="22" viewBox="0 0 26 28" aria-hidden="true"><path d="M3 2l21 12L3 26Z" fill="#fff"/></svg></span></div>
+        <p class="cap"><span class="ph">Patient first name</span>, <span class="ph">City</span>, California · Hyperbaric oxygen · Filmed with written consent</p>
+      </div>
+      <div class="vid">
+        <div class="frame" role="img" aria-label="Video placeholder: patient testimonial"><span class="play"><svg width="20" height="22" viewBox="0 0 26 28" aria-hidden="true"><path d="M3 2l21 12L3 26Z" fill="#fff"/></svg></span></div>
+        <p class="cap"><span class="ph">Patient first name</span>, <span class="ph">City</span>, California · Stem cell therapy · Filmed with written consent</p>
+      </div>
+    </div>
+    <div class="center" style="margin-top:34px"><a class="btn ghost" href="#stories">See all testimonials</a></div>
+  </div>
+</section>
+
+<section class="sec mist" id="locations">
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow">Locations</div>
+      <h2 style="margin-top:10px">Two clinics, two easy routes</h2>
+    </div>
+    <div class="locs">
+      <article class="loccard">
+        <figure class="shot real r169"><img src="img/chamber.jpg" alt="The hyperbaric chamber at Oxy Regen Guadalajara" loading="lazy" style="object-position:50% 45%"></figure>
+        <div class="lb">
+          <span class="eyebrow">Hyperbaric · IV therapy · Diabetic foot care</span>
+          <h3>Guadalajara, Jalisco</h3>
+          <dl>
+            <dt>Address</dt><dd>Herrera y Cairo 1880, Col. Ladrón de Guevara, 44600 Guadalajara, Jal.</dd>
+            <dt>WhatsApp</dt><dd><a href="https://wa.me/523329445987" target="_blank" rel="noopener">+52 33 2944 5987</a></dd>
+            <dt>Phone</dt><dd>+52 33 3630 9000</dd>
+            <dt>From LA</dt><dd>Nonstop flights from LAX, roughly 3 to 4 hours.</dd>
+            <dt>Hours</dt><dd><span class="ph">Days and hours</span></dd>
+          </dl>
+        </div>
+      </article>
+      <article class="loccard">
+        <figure class="shot real r169"><img src="img/lounge.jpg" alt="Oxy Regen's IV lounge in Tijuana" loading="lazy" style="object-position:40% 55%"></figure>
+        <div class="lb">
+          <span class="eyebrow">IV lounge · Stem cell therapy</span>
+          <h3>Tijuana, Baja California</h3>
+          <dl>
+            <dt>Address</dt><dd>José María Velasco 2440, Torre 21, Zona Urbana Río Tijuana, 22010 Tijuana, B.C.</dd>
+            <dt>WhatsApp</dt><dd><a href="https://wa.me/526646274022" target="_blank" rel="noopener">+52 664 627 4022</a></dd>
+            <dt>Phone</dt><dd>+52 33 3630 9000</dd>
+            <dt>From SD</dt><dd>About 20 minutes to the San Ysidro crossing, then <span class="ph">minutes</span> to Zona Río.</dd>
+            <dt>Return</dt><dd>US citizens need a passport book or card, or SENTRI, to come back by land.</dd>
+          </dl>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow">Patient guides</div>
+      <h2 style="margin-top:10px">Plan your visit</h2>
+    </div>
+    <div class="guides">
+      <a class="guide" href="#faq"><figure class="shot"><span class="tag">Photo · 3:2</span><p class="brief">The San Ysidro pedestrian crossing, morning.</p></figure><small>Travel</small><h4>Crossing into Tijuana for treatment: what to bring</h4></a>
+      <a class="guide" href="#faq"><figure class="shot real"><img src="img/interior.jpg" alt="Inside the hyperbaric chamber" loading="lazy"></figure><small>Hyperbaric oxygen</small><h4>Your first hyperbaric session: what to expect</h4></a>
+      <a class="guide" href="#faq"><figure class="shot"><span class="tag">Photo · 3:2</span><p class="brief">A physician and patient talking across a desk.</p></figure><small>Know before you go</small><h4>Stem cell therapy and the FDA: what US patients should know</h4></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec mist" id="faq">
+  <div class="wrap split" style="align-items:start">
+    <div class="stack">
+      <div class="eyebrow">FAQ</div>
+      <h2>Questions US patients ask</h2>
+      <p>Can't find yours? Ask us on WhatsApp or during your evaluation.</p>
+    </div>
+    <div>
+      <details open><summary>Is stem cell therapy approved by the FDA?</summary><p>No. The treatments we offer are performed in Mexico under COFEPRIS licensing and are not approved by the US Food and Drug Administration. Our doctors will explain the evidence for your condition, the risks and the alternatives so you can decide with full information.</p></details>
+      <details><summary>Will it work for me?</summary><p>No one can promise a result, and responses vary from person to person. In your evaluation our doctors will tell you whether you're a good candidate and what realistic expectations look like.</p></details>
+      <details><summary>How much does stem cell therapy cost?</summary><p>One dose is MXN $40,000 and two doses are MXN $65,000, roughly US$2,200 and US$3,600 depending on the exchange rate. You get a written quote before you book any travel.</p></details>
+      <details><summary>What tests do I need first?</summary><p>For stem cell therapy, a complete blood count and a 45-element blood chemistry panel. Your doctor may ask for more depending on your history.</p></details>
+      <details><summary>What is a hyperbaric session like?</summary><p>You sit or lie down in the chamber with up to four other patients while staff supervise from outside. It takes about an hour, and you can watch TV, read or rest. Your ears may pop as the pressure changes, much like on a plane.</p></details>
+      <details><summary>What do I need to cross the border?</summary><p>To return by land, US citizens need a passport book, passport card or a trusted traveler card such as SENTRI. Flying back from Mexico requires a passport book.</p></details>
+      <details><summary>Does my insurance cover it?</summary><p>US insurance usually doesn't cover treatment abroad. <span class="ph w">Payment options</span></p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark" id="book">
+  <div class="wrap split" style="align-items:start">
+    <div class="stack">
+      <div class="eyebrow">Request a consultation</div>
+      <h2 style="color:#fff">Start with a conversation</h2>
+      <p>Tell us a little about yourself and we'll reach out in English. There's no obligation. You can also WhatsApp the clinic you'd like to visit.</p>
+      <ul class="contact">
+        <li><a class="wa" href="https://wa.me/526646274022" target="_blank" rel="noopener"><small>WhatsApp · Tijuana</small><span>+52 664 627 4022</span></a></li>
+        <li><a class="wa" href="https://wa.me/523329445987" target="_blank" rel="noopener"><small>WhatsApp · Guadalajara</small><span>+52 33 2944 5987</span></a></li>
+        <li><small>Phone</small><span>+52 33 3630 9000</span></li>
+        <li><small>US phone</small><span><span class="ph">San Diego number, if any</span></span></li>
+        <li><small>Email</small><span><span class="ph">Address to confirm</span></span></li>
+        <li><small>Hours</small><span><span class="ph">Days and hours</span>, Pacific time</span></li>
+      </ul>
+    </div>
+    <form class="formcard" id="f" novalidate>
+      <div><label for="fn">Full name</label><input id="fn" autocomplete="name"></div>
+      <div><label for="em">Email</label><input id="em" type="email" autocomplete="email"></div>
+      <div><label for="ph">Phone or WhatsApp</label><input id="ph" type="tel" autocomplete="tel"></div>
+      <div><label for="st">State</label><select id="st"><option>California</option><option>Arizona</option><option>Nevada</option><option>New Mexico</option><option>Another state</option></select></div>
+      <div><label for="tr">I'm interested in</label><select id="tr"><option>Hyperbaric oxygen therapy</option><option>Stem cell therapy</option><option>IV therapy</option><option>Diabetic foot or wound care</option><option>Not sure yet</option></select></div>
+      <div><label for="cl">Preferred clinic</label><select id="cl"><option>Tijuana</option><option>Guadalajara</option><option>No preference</option></select></div>
+      <div class="full"><label for="ms">Tell us about your condition</label><textarea id="ms"></textarea></div>
+      <label class="okrow full" for="okc"><input type="checkbox" id="okc">I agree to be contacted about my request.</label>
+      <div class="full"><button class="btn pri" type="submit" style="width:100%">Request my consultation</button></div>
+      <p class="sent full" id="sent" role="status" hidden>This is a preview, so nothing was sent. On the live site, this form goes straight to Oxy Regen's team.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="col">
+        <img src="img/logo-navy.png" alt="Oxy Regen" width="110" height="65" style="height:65px;width:auto;margin-bottom:6px">
+        <span>Hyperbaric oxygen, IV therapy and regenerative medicine in Guadalajara and Tijuana.</span>
+        <div class="social"><a href="https://www.facebook.com/OxyregenCamaraHiperbarica/" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/camara_hiperbaricaoxyregen/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@oxyregenhyperbariccenter" target="_blank" rel="noopener">TikTok</a></div>
+      </div>
+      <div class="col"><h4>Guadalajara</h4><span>Herrera y Cairo 1880, Col. Ladrón de Guevara, 44600 Guadalajara, Jal.</span><span>WhatsApp +52 33 2944 5987</span></div>
+      <div class="col"><h4>Tijuana</h4><span>José María Velasco 2440, Torre 21, Zona Urbana Río Tijuana, 22010 Tijuana, B.C.</span><span>WhatsApp +52 664 627 4022</span></div>
+      <div class="col"><h4>Treatments</h4><a href="#chamber">Hyperbaric oxygen</a><a href="#stemcells">Stem cell therapy</a><a href="#treatments">IV therapy</a><a href="#treatments">Diabetic foot care</a><a href="#faq">FAQ</a><a href="#top">Español</a></div>
+    </div>
+    <p class="disc">The information on this site is general and isn't medical advice. Treatments are performed in Mexico under COFEPRIS sanitary licensing and are not approved by the US Food and Drug Administration. Results vary and no outcome is guaranteed. Every treatment requires an evaluation by a licensed physician. COFEPRIS license no. <span class="ph">to confirm</span></p>
+  </div>
+  <div class="fbar"><div class="wrap"><span>© 2026 Oxy Regen. All rights reserved.</span><span>Guadalajara · Tijuana</span></div></div>
+</footer>
+
+<div class="dock" id="dock">
+  <a class="btn pri" href="#book">Request consultation</a>
+  <a class="btn ghost" href="#book">WhatsApp</a>
+</div>
+
+<script>
+(function(){
+  var t=document.getElementById('phToggle');
+  t.addEventListener('click',function(){var on=t.getAttribute('aria-pressed')==='true';t.setAttribute('aria-pressed',on?'false':'true');document.body.classList.toggle('clean',on)});
+  var b=document.getElementById('burger'),d=document.getElementById('drawer');
+  b.addEventListener('click',function(){var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false')});
+  d.addEventListener('click',function(e){if(e.target.tagName==='A'){d.classList.remove('open');b.setAttribute('aria-expanded','false')}});
+  var h=document.getElementById('hdr');var s=function(){h.classList.toggle('scrolled',window.scrollY>30)};window.addEventListener('scroll',s,{passive:true});s();
+  var dock=document.getElementById('dock'),book=document.getElementById('book');
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){dock.classList.toggle('away',e.isIntersecting)})},{threshold:.1}).observe(book)}
+  var f=document.getElementById('f'),sent=document.getElementById('sent');
+  f.addEventListener('submit',function(e){e.preventDefault();sent.hidden=false;sent.scrollIntoView({block:'nearest'})});
+})();
+</script>
+
+</body></html>
