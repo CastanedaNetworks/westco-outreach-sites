@@ -287,7 +287,9 @@ section{padding:80px 0}section.alt{background:var(--bg2);border-top:1px solid va
 .hero .bgimg,.hero .bgimg img,.hero .bgimg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.hero .bgimg video{object-position:center 72%}
 @media(min-width:900px){.hero .bgimg::before{content:"";position:absolute;inset:-40px;background:url(../img/hero-drone-poster.jpg) center 70%/cover;filter:blur(28px) brightness(.55)}
 .hero .bgimg video{z-index:3;inset:auto;top:50%;right:max(20px,calc((100% - 1160px)/2 + 20px));transform:translateY(-50%);height:min(86%,640px);width:auto;aspect-ratio:492/960;object-position:center;border-radius:18px;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.6)}
-.hero .wrap>*{max-width:min(620px,58%)}}
+.hero .wrap>*{max-width:min(620px,58%)}
+.hero .vidtoggle{right:max(32px,calc((100% - 1160px)/2 + 32px));bottom:calc((100% - min(86%,640px))/2 + 12px)}}
+.vidtoggle{position:absolute;z-index:4;right:16px;bottom:16px;background:rgba(0,0,0,.6);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font:500 13px var(--sans);cursor:pointer}.vidtoggle:hover{border-color:var(--gold);color:var(--gold)}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.82))}
 .hero .wrap{position:relative;z-index:2}
 .hero .logo{width:min(440px,80vw);margin:0 0 18px}
@@ -337,7 +339,10 @@ footer p{color:var(--muted)}.legal{border-top:1px solid #1d1d1d;margin-top:34px;
 JS = r"""
 document.addEventListener('DOMContentLoaded',function(){
   var v=document.querySelector('.hero video');
+  var vb=document.querySelector('.vidtoggle');
+  function vset(){if(vb){var p=v.paused;vb.textContent=p?'Play':'Pause';vb.setAttribute('aria-label',(p?'Play':'Pause')+' background video')}}
   if(v&&window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause()}
+  if(v&&vb){vb.addEventListener('click',function(){v.paused?v.play():v.pause()});v.addEventListener('play',vset);v.addEventListener('pause',vset);vset()}
   var t=document.querySelector('.navtoggle'),m=document.getElementById('menu');
   if(t&&m){t.addEventListener('click',function(){var o=m.classList.toggle('open');t.setAttribute('aria-expanded',o)})}
   var f=document.getElementById('quote-form');if(!f)return;
@@ -491,7 +496,8 @@ def page_home(ctx):
     s = head(ctx, title, meta, [business_schema(full=True),
                                 {"@type": "WebSite", "@id": C["site_url"] + "/#website", "url": C["site_url"] + "/", "name": C["name"], "publisher": {"@id": BIZ_ID}}, faq_schema()])
     s += header(ctx, "/")
-    s += f"""<section class="hero"><div class="bgimg"><video autoplay muted loop playsinline preload="auto" poster="{ctx.A('img/hero-drone-poster.jpg')}" aria-hidden="true"><source src="{ctx.A('video/hero-drone-arrival.mp4')}" type="video/mp4"></video></div><div class="wrap">
+    s += f"""<section class="hero"><div class="bgimg"><video autoplay muted loop playsinline preload="auto" poster="{ctx.A('img/hero-drone-poster.jpg')}" aria-hidden="true"><source src="{ctx.A('video/hero-drone-arrival.mp4')}" type="video/mp4"></video></div>
+<button class="vidtoggle" type="button" aria-label="Pause background video">Pause</button><div class="wrap">
 <picture><source type="image/webp" srcset="{ctx.A('img/logo-first-monarch-valet.webp')}"><img class="logo" src="{ctx.A('img/logo-first-monarch-valet.png')}" alt="" width="701" height="336"></picture>
 <h1>Luxury Valet Parking in <span class="gold">Southern California</span></h1>
 <p class="tag">Experience the pinnacle of luxury valet parking. Where every arrival and departure is an event in itself.</p>

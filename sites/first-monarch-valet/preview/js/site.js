@@ -1,6 +1,9 @@
 document.addEventListener('DOMContentLoaded',function(){
   var v=document.querySelector('.hero video');
+  var vb=document.querySelector('.vidtoggle');
+  function vset(){if(vb){var p=v.paused;vb.textContent=p?'Play':'Pause';vb.setAttribute('aria-label',(p?'Play':'Pause')+' background video')}}
   if(v&&window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause()}
+  if(v&&vb){vb.addEventListener('click',function(){v.paused?v.play():v.pause()});v.addEventListener('play',vset);v.addEventListener('pause',vset);vset()}
   var t=document.querySelector('.navtoggle'),m=document.getElementById('menu');
   if(t&&m){t.addEventListener('click',function(){var o=m.classList.toggle('open');t.setAttribute('aria-expanded',o)})}
   var f=document.getElementById('quote-form');if(!f)return;
