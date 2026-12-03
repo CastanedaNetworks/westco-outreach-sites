@@ -4,7 +4,7 @@ Drafts for the client to approve. Uses only facts from his own site and Google p
 
 ## Google Business Profile description
 
-Paste into Google Business Profile > Edit profile > Description (limit 750 characters; this is about 680). No links or prices; Google rejects descriptions with those.
+Paste into Google Business Profile > Edit profile > Description (limit 750 characters; this is 720). No links or prices; Google rejects descriptions with those.
 
 > First Monarch Valet provides luxury valet parking and parking management for events, venues and private clients across Southern California and Las Vegas. Based in Diamond Bar, our team works corporate events, weddings, quinceañeras, birthdays, galas and private parties at homes and estates, plus ongoing valet for hotels and restaurants. We serve Los Angeles County, Orange County, Riverside and San Bernardino Counties, San Diego, and Palm Springs and the Coachella Valley. Every attendant is insured, bonded, background checked and trained in vehicle handling, and we plan the parking ahead of time so arrivals and departures run smoothly. Valet service is available 24/7. Call or request a quote for your next event.
 
