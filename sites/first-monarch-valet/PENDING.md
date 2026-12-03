@@ -19,7 +19,7 @@ Each item is marked in the code with PENDING. Change it in the CONFIG / AREAS se
 9. **Original photos.** Run `tools/fetch-original-assets.sh` to swap the screen captures for his original files.
 
 ## Not carried over
-- Service-area map image and the drone hero video (large files; the new hero uses a photo for speed).
+- Service-area map image. (The drone hero video was restored on 2026-12-03; ask him for the original full-resolution file, since the web copy is only 492px wide.)
 - Review and SMS screenshot pages stay on the app (proxied).
 - Spanish version (his site has one; can be added as /es/ pages later).
 - Privacy policy lists info@firstmonarchvalet.com, which is not his working address.
