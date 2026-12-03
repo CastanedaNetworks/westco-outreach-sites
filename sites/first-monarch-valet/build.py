@@ -345,8 +345,15 @@ document.addEventListener('DOMContentLoaded',function(){
   var v=document.querySelector('.hero video');
   var vb=document.querySelector('.vidtoggle');
   function vset(){if(vb){var p=v.paused;vb.textContent=p?'Play':'Pause';vb.setAttribute('aria-label',(p?'Play':'Pause')+' background video')}}
-  if(v&&window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause()}
-  if(v&&vb){vb.addEventListener('click',function(){v.paused?v.play():v.pause()});v.addEventListener('play',vset);v.addEventListener('pause',vset);vset()}
+  if(v){
+    // Muted inline autoplay. If the phone still blocks it (e.g. iPhone Low Power Mode),
+    // start it on the first tap anywhere, unless the visitor paused it on purpose.
+    var userPaused=false;v.muted=true;
+    function go(){if(!userPaused&&v.paused){var q=v.play();if(q&&q.catch)q.catch(function(){})}}
+    go();v.addEventListener('canplay',go,{once:true});
+    ['touchend','click','keydown'].forEach(function(ev){document.addEventListener(ev,function h(e){if(vb&&e.target===vb)return;go();document.removeEventListener(ev,h)},{passive:true})});
+    if(vb){vb.addEventListener('click',function(){if(v.paused){userPaused=false;v.play()}else{userPaused=true;v.pause()}});v.addEventListener('play',vset);v.addEventListener('pause',vset);vset()}
+  }
   var t=document.querySelector('.navtoggle'),m=document.getElementById('menu');
   if(t&&m){t.addEventListener('click',function(){var o=m.classList.toggle('open');t.setAttribute('aria-expanded',o)})}
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="tel:"]');if(a&&window.gtag)gtag('event','click_to_call',{page_path:location.pathname})});
