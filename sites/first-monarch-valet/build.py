@@ -285,6 +285,9 @@ section{padding:80px 0}section.alt{background:var(--bg2);border-top:1px solid va
 .center{text-align:center}.center .lead{margin-left:auto;margin-right:auto}
 .hero{position:relative;min-height:78vh;display:flex;align-items:center;overflow:hidden;padding:90px 0}
 .hero .bgimg,.hero .bgimg img,.hero .bgimg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.hero .bgimg video{object-position:center 72%}
+@media(min-width:900px){.hero .bgimg::before{content:"";position:absolute;inset:-40px;background:url(../img/hero-drone-poster.jpg) center 70%/cover;filter:blur(28px) brightness(.55)}
+.hero .bgimg video{z-index:3;inset:auto;top:50%;right:max(20px,calc((100% - 1160px)/2 + 20px));transform:translateY(-50%);height:min(86%,640px);width:auto;aspect-ratio:492/960;object-position:center;border-radius:18px;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.hero .wrap>*{max-width:min(620px,58%)}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.82))}
 .hero .wrap{position:relative;z-index:2}
 .hero .logo{width:min(440px,80vw);margin:0 0 18px}
