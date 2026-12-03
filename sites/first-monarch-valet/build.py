@@ -33,6 +33,10 @@ CONFIG = {
     "google_review": "https://maps.app.goo.gl/MWGVZ89cDf1ZteUs7",
     # Contact form: same destinations his current site uses.
     "make_webhook": "https://hook.us2.make.com/jp81bnbqy34y5wbx4r0a79onqerbbyya",
+    # Backup copy of every quote request, emailed through SES (lambda/quote_mailer.py, us-west-2).
+    "quote_mailer": "https://wgori5g524mv2sgnkkdc22hlye0nhftz.lambda-url.us-west-2.on.aws/",
+    # GA4 property 567160833 (CastanedaNetworks account). Key events: generate_lead, click_to_call.
+    "ga_id": "G-75J2S08S3C",
     "supabase_url": "https://inlmkdmladajhlrprfse.supabase.co",
     "supabase_anon_key": "",  # PENDING: paste the public anon key from the current site build before launch (see README)
     "footer_area": "LA County, Orange County, San Diego & Las Vegas",
@@ -345,23 +349,28 @@ document.addEventListener('DOMContentLoaded',function(){
   if(v&&vb){vb.addEventListener('click',function(){v.paused?v.play():v.pause()});v.addEventListener('play',vset);v.addEventListener('pause',vset);vset()}
   var t=document.querySelector('.navtoggle'),m=document.getElementById('menu');
   if(t&&m){t.addEventListener('click',function(){var o=m.classList.toggle('open');t.setAttribute('aria-expanded',o)})}
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="tel:"]');if(a&&window.gtag)gtag('event','click_to_call',{page_path:location.pathname})});
   var f=document.getElementById('quote-form');if(!f)return;
   var p=new URLSearchParams(location.search).get('type');if(p){var s=f.querySelector('[name=eventType]');if(s)s.value=p}
   f.addEventListener('submit',async function(ev){
     ev.preventDefault();var msg=document.getElementById('formmsg'),btn=f.querySelector('button');
     var d=Object.fromEntries(new FormData(f).entries());
     if(f.dataset.preview==='1'){msg.textContent='Preview only: this form is not connected yet, nothing was sent.';return}
+    var trap=d.company_website;delete d.company_website;
+    if(trap){f.reset();msg.textContent="Thank you! We'll be in touch shortly.";return}
     btn.disabled=true;btn.textContent='Sending...';
-    try{
-      var cfg=window.FMV_FORM||{};
-      if(cfg.supabaseUrl&&cfg.supabaseKey){
-        var r=await fetch(cfg.supabaseUrl+'/rest/v1/contact_inquiries',{method:'POST',headers:{'Content-Type':'application/json',apikey:cfg.supabaseKey,Authorization:'Bearer '+cfg.supabaseKey,Prefer:'return=minimal'},
-          body:JSON.stringify([{name:d.name,email:d.email,phone:d.phone,event_type:d.eventType,event_date:d.eventDate||null,message:d.message}])});
-        if(!r.ok)throw new Error('db');
-      }
-      await fetch(cfg.webhook,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});
+    // Sent to every destination at once; the visitor sees success if any of them got it.
+    var cfg=window.FMV_FORM||{},json={'Content-Type':'application/json'},sends=[];
+    function ok(r){if(!r.ok)throw new Error(r.status);return r}
+    if(cfg.webhook)sends.push(fetch(cfg.webhook,{method:'POST',headers:json,body:JSON.stringify(d)}).then(ok));
+    if(cfg.mailer)sends.push(fetch(cfg.mailer,{method:'POST',headers:json,body:JSON.stringify(Object.assign({page:location.pathname},d))}).then(ok));
+    if(cfg.supabaseUrl&&cfg.supabaseKey)sends.push(fetch(cfg.supabaseUrl+'/rest/v1/contact_inquiries',{method:'POST',headers:{'Content-Type':'application/json',apikey:cfg.supabaseKey,Authorization:'Bearer '+cfg.supabaseKey,Prefer:'return=minimal'},
+      body:JSON.stringify([{name:d.name,email:d.email,phone:d.phone,event_type:d.eventType,event_date:d.eventDate||null,message:d.message}])}).then(ok));
+    var res=await Promise.allSettled(sends);
+    if(res.some(function(x){return x.status==='fulfilled'})){
       f.reset();msg.textContent="Thank you! We'll be in touch shortly.";
-    }catch(err){msg.textContent='Something went wrong. Please try again or call us directly.'}
+      if(window.gtag)gtag('event','generate_lead',{form_type:d.eventType||'unknown',page_path:location.pathname});
+    }else{msg.textContent='Something went wrong. Please try again or call us directly.'}
     btn.disabled=false;btn.textContent='Send Message';
   });
 });
@@ -396,7 +405,7 @@ def head(ctx, title, meta, schema_nodes, og_img="img/og-image.jpg"):
 <link rel="preload" href="{ctx.A('fonts/inter-latin.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{ctx.A('fonts/cormorant-garamond-latin.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{ctx.A('css/site.css')}?v={ASSET_VER}">
-<script type="application/ld+json">{json.dumps(graph, ensure_ascii=False)}</script>
+<script type="application/ld+json">{json.dumps(graph, ensure_ascii=False)}</script>{"" if ctx.preview else GA_TAG}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -483,6 +492,9 @@ def area_cards(ctx):
         for a in AREAS)
 
 
+GA_TAG = f"""
+<script async src="https://www.googletagmanager.com/gtag/js?id={C['ga_id']}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','{C['ga_id']}');</script>"""
 import hashlib
 ASSET_VER = hashlib.md5((CSS + JS).encode("utf-8")).hexdigest()[:8]
 
@@ -724,7 +736,7 @@ FORM_OPTS = [("", "Select an event type"), ("corporate", "Corporate Event"), ("w
 
 def quote_form(ctx, preset=""):
     prev = ' data-preview="1"' if ctx.preview else ""
-    cfg = json.dumps({"webhook": C["make_webhook"], "supabaseUrl": C["supabase_url"] if C["supabase_anon_key"] else "", "supabaseKey": C["supabase_anon_key"]})
+    cfg = json.dumps({"webhook": C["make_webhook"], "mailer": C["quote_mailer"], "supabaseUrl": C["supabase_url"] if C["supabase_anon_key"] else "", "supabaseKey": C["supabase_anon_key"]})
     opts = "".join(f'<option value="{v}"{" selected" if v == preset and v else ""}>{n}</option>' for v, n in FORM_OPTS)
     return f"""<form id="quote-form"{prev}>
 <div class="row"><div><label for="f-name">Name</label><input id="f-name" name="name" placeholder="Your full name" required autocomplete="name"></div>
@@ -733,6 +745,7 @@ def quote_form(ctx, preset=""):
 <div><label for="f-type">Event Type</label><select id="f-type" name="eventType" required>{opts}</select></div></div>
 <label for="f-date">Event Date</label><input id="f-date" name="eventDate" type="date">
 <label for="f-msg">Message</label><textarea id="f-msg" name="message" rows="4" placeholder="Tell us about your event and requirements..."></textarea>
+<div style="position:absolute;left:-5000px" aria-hidden="true"><label for="f-cw">Leave this empty</label><input id="f-cw" name="company_website" tabindex="-1" autocomplete="off"></div>
 <button class="btn" type="submit">Send Message</button>
 <div class="formmsg" id="formmsg" role="status" aria-live="polite"></div>
 </form><script>window.FMV_FORM={cfg};</script>"""
@@ -805,7 +818,8 @@ PRIVACY = [
     ("2. Information We Collect", [
         "When you request a quote or contact us, we collect the information you choose to give us: your name, email address, phone number, event type, event date, and any details you include in your message.",
         "When you use our valet service, we may collect your name, phone number, and vehicle information (make, model, color, and license plate number) to provide the service.",
-        "Like most websites, our hosting provider and the font service this site uses may record basic technical information such as your IP address and browser type."]),
+        "Like most websites, our hosting provider may record basic technical information such as your IP address and browser type.",
+        "We use Google Analytics to understand how visitors find and use this website, such as which pages are viewed and whether a quote request was sent. Google Analytics uses cookies and collects information like your approximate location, device and browser. It does not receive the contents of your quote request. You can opt out with Google's browser add-on at tools.google.com/dlpage/gaoptout."]),
     ("3. How We Use Your Information", [
         "To respond to your inquiry and prepare your quote.",
         "To provide, manage, and complete your valet parking service.",

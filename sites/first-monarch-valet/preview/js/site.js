@@ -6,23 +6,28 @@ document.addEventListener('DOMContentLoaded',function(){
   if(v&&vb){vb.addEventListener('click',function(){v.paused?v.play():v.pause()});v.addEventListener('play',vset);v.addEventListener('pause',vset);vset()}
   var t=document.querySelector('.navtoggle'),m=document.getElementById('menu');
   if(t&&m){t.addEventListener('click',function(){var o=m.classList.toggle('open');t.setAttribute('aria-expanded',o)})}
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="tel:"]');if(a&&window.gtag)gtag('event','click_to_call',{page_path:location.pathname})});
   var f=document.getElementById('quote-form');if(!f)return;
   var p=new URLSearchParams(location.search).get('type');if(p){var s=f.querySelector('[name=eventType]');if(s)s.value=p}
   f.addEventListener('submit',async function(ev){
     ev.preventDefault();var msg=document.getElementById('formmsg'),btn=f.querySelector('button');
     var d=Object.fromEntries(new FormData(f).entries());
     if(f.dataset.preview==='1'){msg.textContent='Preview only: this form is not connected yet, nothing was sent.';return}
+    var trap=d.company_website;delete d.company_website;
+    if(trap){f.reset();msg.textContent="Thank you! We'll be in touch shortly.";return}
     btn.disabled=true;btn.textContent='Sending...';
-    try{
-      var cfg=window.FMV_FORM||{};
-      if(cfg.supabaseUrl&&cfg.supabaseKey){
-        var r=await fetch(cfg.supabaseUrl+'/rest/v1/contact_inquiries',{method:'POST',headers:{'Content-Type':'application/json',apikey:cfg.supabaseKey,Authorization:'Bearer '+cfg.supabaseKey,Prefer:'return=minimal'},
-          body:JSON.stringify([{name:d.name,email:d.email,phone:d.phone,event_type:d.eventType,event_date:d.eventDate||null,message:d.message}])});
-        if(!r.ok)throw new Error('db');
-      }
-      await fetch(cfg.webhook,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});
+    // Sent to every destination at once; the visitor sees success if any of them got it.
+    var cfg=window.FMV_FORM||{},json={'Content-Type':'application/json'},sends=[];
+    function ok(r){if(!r.ok)throw new Error(r.status);return r}
+    if(cfg.webhook)sends.push(fetch(cfg.webhook,{method:'POST',headers:json,body:JSON.stringify(d)}).then(ok));
+    if(cfg.mailer)sends.push(fetch(cfg.mailer,{method:'POST',headers:json,body:JSON.stringify(Object.assign({page:location.pathname},d))}).then(ok));
+    if(cfg.supabaseUrl&&cfg.supabaseKey)sends.push(fetch(cfg.supabaseUrl+'/rest/v1/contact_inquiries',{method:'POST',headers:{'Content-Type':'application/json',apikey:cfg.supabaseKey,Authorization:'Bearer '+cfg.supabaseKey,Prefer:'return=minimal'},
+      body:JSON.stringify([{name:d.name,email:d.email,phone:d.phone,event_type:d.eventType,event_date:d.eventDate||null,message:d.message}])}).then(ok));
+    var res=await Promise.allSettled(sends);
+    if(res.some(function(x){return x.status==='fulfilled'})){
       f.reset();msg.textContent="Thank you! We'll be in touch shortly.";
-    }catch(err){msg.textContent='Something went wrong. Please try again or call us directly.'}
+      if(window.gtag)gtag('event','generate_lead',{form_type:d.eventType||'unknown',page_path:location.pathname});
+    }else{msg.textContent='Something went wrong. Please try again or call us directly.'}
     btn.disabled=false;btn.textContent='Send Message';
   });
 });
