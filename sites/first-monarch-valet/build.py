@@ -40,7 +40,7 @@ CONFIG = {
     "office_hours": "Office: Monday - Friday, 9:00 AM - 6:00 PM",
 }
 
-FONTS = "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap"
+# Fonts are self-hosted from src/fonts (latin subsets of the Google Fonts variable files).
 
 # --------------------------------------------------------------------------
 # CONTENT (his wording)
@@ -256,7 +256,11 @@ def breadcrumbs(items):
 
 
 CSS = r"""
-:root{color-scheme:dark;--bg:#000;--bg2:#0b0b0b;--panel:#111;--line:rgba(212,175,55,.22);--gold:#D4AF37;--gold2:#e9cf74;--text:#f3f1ea;--muted:#b9b4a6;--serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--max:1160px}
+@font-face{font-family:Inter;src:url(../fonts/inter-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url(../fonts/cormorant-garamond-latin.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Inter Fallback";src:local("Arial"),local("ArialMT");size-adjust:107.24%;ascent-override:90.33%;descent-override:22.49%;line-gap-override:0%}
+@font-face{font-family:"Cormorant Fallback";src:local("Times New Roman"),local("TimesNewRomanPSMT");size-adjust:95.24%;ascent-override:97.02%;descent-override:30.13%;line-gap-override:0%}
+:root{color-scheme:dark;--bg:#000;--bg2:#0b0b0b;--panel:#111;--line:rgba(212,175,55,.22);--gold:#D4AF37;--gold2:#e9cf74;--text:#f3f1ea;--muted:#b9b4a6;--serif:"Cormorant Garamond","Cormorant Fallback",Georgia,"Times New Roman",serif;--sans:Inter,"Inter Fallback",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--max:1160px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
 img{max-width:100%;height:auto;display:block}a{color:var(--gold)}a:hover{color:var(--gold2)}
 .wrap{max-width:var(--max);margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
@@ -379,10 +383,9 @@ def head(ctx, title, meta, schema_nodes, og_img="img/og-image.jpg"):
 <link rel="icon" href="{ctx.A('favicon.ico')}" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="{ctx.A('img/favicon-32.png')}">
 <link rel="apple-touch-icon" href="{ctx.A('img/apple-touch-icon.png')}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="{FONTS}">
-<link rel="stylesheet" href="{ctx.A('css/site.css')}">
+<link rel="preload" href="{ctx.A('fonts/inter-latin.woff2')}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{ctx.A('fonts/cormorant-garamond-latin.woff2')}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{ctx.A('css/site.css')}?v={ASSET_VER}">
 <script type="application/ld+json">{json.dumps(graph, ensure_ascii=False)}</script>
 </head>
 <body>
@@ -395,7 +398,7 @@ def header(ctx, current):
     lis = "".join(
         f'<li><a href="{ctx.L(p)}"{" aria-current=page" if p == current else ""}>{n}</a></li>' for n, p in items)
     return f"""<header class="site"><div class="wrap nav">
-<a class="brand" href="{ctx.L('/')}" aria-label="First Monarch Valet home"><picture><source type="image/webp" srcset="{ctx.A('img/logo-first-monarch-valet-480.webp')}"><img src="{ctx.A('img/logo-first-monarch-valet-480.png')}" alt="First Monarch Valet" width="480" height="230"></picture></a>
+<a class="brand" href="{ctx.L('/')}" aria-label="First Monarch Valet home"><picture><source type="image/webp" srcset="{ctx.A('img/logo-first-monarch-valet-240.webp')}"><img src="{ctx.A('img/logo-first-monarch-valet-240.png')}" alt="First Monarch Valet" width="240" height="115"></picture></a>
 <button class="navtoggle" aria-expanded="false" aria-controls="menu">Menu</button>
 <ul class="menu" id="menu">{lis}<li><a class="btn" href="{ctx.L('/contact/')}">Book Now</a></li></ul>
 </div></header>
@@ -410,7 +413,7 @@ def footer(ctx):
     return f"""</main>
 <footer class="site"><div class="wrap">
 <div class="fgrid">
-<div><img src="{ctx.A('img/logo-first-monarch-valet-480.png')}" alt="First Monarch Valet" width="200" height="96" loading="lazy" style="width:200px;margin-bottom:12px">
+<div><picture><source type="image/webp" srcset="{ctx.A('img/logo-first-monarch-valet-480.webp')}"><img src="{ctx.A('img/logo-first-monarch-valet-480.png')}" alt="First Monarch Valet" width="200" height="96" loading="lazy" style="width:200px;margin-bottom:12px"></picture>
 <p>Providing premium valet parking services with unmatched professionalism and attention to detail. Your vehicle is our priority.</p>
 <p><a href="{C['instagram']}" rel="noopener">Instagram</a> &middot; <a href="{C['yelp']}" rel="noopener">Yelp</a></p></div>
 <div><h3>Services</h3><ul>{svc}<li><a href="{ctx.L('/services/')}">All services</a></li></ul></div>
@@ -425,7 +428,7 @@ def footer(ctx):
 <span><a href="{ctx.L('/privacy-policy/')}">Privacy Policy</a> &middot; <a href="{ctx.L('/terms-of-service/')}">Terms of Service</a></span></div>
 </div></footer>
 <div class="callbar">{phone_link("btn ghost", "Call")}<a class="btn" href="{ctx.L('/contact/')}">Get a Quote</a></div>
-<script src="{ctx.A('js/site.js')}" defer></script>
+<script src="{ctx.A('js/site.js')}?v={ASSET_VER}" defer></script>
 </body></html>
 """
 
@@ -470,6 +473,10 @@ def area_cards(ctx):
         for a in AREAS)
 
 
+import hashlib
+ASSET_VER = hashlib.md5((CSS + JS).encode("utf-8")).hexdigest()[:8]
+
+
 # --------------------------------------------------------------------------
 # PAGES
 # --------------------------------------------------------------------------
@@ -480,7 +487,7 @@ def page_home(ctx):
                                 {"@type": "WebSite", "@id": C["site_url"] + "/#website", "url": C["site_url"] + "/", "name": C["name"], "publisher": {"@id": BIZ_ID}}, faq_schema()])
     s += header(ctx, "/")
     s += f"""<section class="hero"><div class="bgimg">{pic(ctx, "attend", eager=True, sizes="100vw")}</div><div class="wrap">
-<img class="logo" src="{ctx.A('img/logo-first-monarch-valet.png')}" alt="" width="701" height="336" fetchpriority="high">
+<picture><source type="image/webp" srcset="{ctx.A('img/logo-first-monarch-valet.webp')}"><img class="logo" src="{ctx.A('img/logo-first-monarch-valet.png')}" alt="" width="701" height="336"></picture>
 <h1>Luxury Valet Parking in <span class="gold">Southern California</span></h1>
 <p class="tag">Experience the pinnacle of luxury valet parking. Where every arrival and departure is an event in itself.</p>
 <div class="ctas"><a class="btn" href="{ctx.L('/contact/')}">Book Now</a><a class="btn ghost" href="{ctx.L('/services/')}">Our Services</a></div>
@@ -881,6 +888,7 @@ def build(preview):
     os.makedirs(out)
     shutil.copytree(os.path.join(SRC, "img"), os.path.join(out, "img"))
     shutil.copy(os.path.join(SRC, "favicon.ico"), out)
+    shutil.copytree(os.path.join(SRC, "fonts"), os.path.join(out, "fonts"))
     os.makedirs(os.path.join(out, "css")); os.makedirs(os.path.join(out, "js"))
     open(os.path.join(out, "css", "site.css"), "w", encoding="utf-8").write(CSS.strip() + "\n")
     open(os.path.join(out, "js", "site.js"), "w", encoding="utf-8").write(JS.strip() + "\n")

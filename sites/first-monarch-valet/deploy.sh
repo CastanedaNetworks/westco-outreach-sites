@@ -15,8 +15,10 @@ python build.py
 
 aws s3 sync dist "$BUCKET" --delete --exclude "*" --include "*.html" \
   --content-type "text/html; charset=utf-8" --cache-control "public, max-age=0, must-revalidate"
-aws s3 sync dist/css "$BUCKET/css" --delete --content-type "text/css; charset=utf-8" --cache-control "public, max-age=604800"
-aws s3 sync dist/js "$BUCKET/js" --delete --content-type "text/javascript; charset=utf-8" --cache-control "public, max-age=604800"
+# CSS/JS are linked with ?v=<hash of their contents> (build.py), so they can be cached for a year.
+aws s3 sync dist/css "$BUCKET/css" --delete --content-type "text/css; charset=utf-8" --cache-control "public, max-age=31536000, immutable"
+aws s3 sync dist/js "$BUCKET/js" --delete --content-type "text/javascript; charset=utf-8" --cache-control "public, max-age=31536000, immutable"
+aws s3 sync dist/fonts "$BUCKET/fonts" --delete --content-type "font/woff2" --cache-control "public, max-age=31536000, immutable"
 aws s3 sync dist/img "$BUCKET/img" --delete --cache-control "public, max-age=2592000"
 aws s3 cp dist/favicon.ico "$BUCKET/favicon.ico" --cache-control "public, max-age=2592000"
 aws s3 cp dist/robots.txt "$BUCKET/robots.txt" --content-type "text/plain; charset=utf-8" --cache-control "public, max-age=3600"
