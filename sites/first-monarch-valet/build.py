@@ -22,7 +22,7 @@ SRC = os.path.join(HERE, "src")
 CONFIG = {
     "site_url": "https://firstmonarchvalet.com",
     "name": "First Monarch Valet",
-    # PENDING: client to confirm the official phone. This is the number on his current website.
+    # Official number, confirmed by the client 2026-12-03 (his Google profile must match).
     "phone_display": "(805) 410-3997",
     "phone_tel": "+18054103997",
     "email": "info.firstmonarchvalet@gmail.com",
@@ -37,6 +37,8 @@ CONFIG = {
     "quote_mailer": "https://wgori5g524mv2sgnkkdc22hlye0nhftz.lambda-url.us-west-2.on.aws/",
     # GA4 property 567160833 (CastanedaNetworks account). Key events: generate_lead, click_to_call.
     "ga_id": "G-75J2S08S3C",
+    # IndexNow key (Bing, Yandex, etc.); served at /<key>.txt. Ping after deploys: see deploy.sh.
+    "indexnow_key": "53052f8122d74e449f986fa8d693299d",
     "supabase_url": "https://inlmkdmladajhlrprfse.supabase.co",
     "supabase_anon_key": "",  # PENDING: paste the public anon key from the current site build before launch (see README)
     "footer_area": "LA County, Orange County, San Diego & Las Vegas",
@@ -219,7 +221,6 @@ def pic(ctx, key, cls="", eager=False, sizes="(max-width: 700px) 100vw, 33vw"):
 
 
 def phone_link(cls="", label=None):
-    # PENDING phone: one place to change (CONFIG)
     return f'<a class="{cls}" href="tel:{C["phone_tel"]}" data-pending="phone">{e(label or C["phone_display"])}</a>'
 
 
@@ -232,7 +233,7 @@ def business_schema(full=False):
         "@id": BIZ_ID,
         "name": C["name"],
         "url": C["site_url"] + "/",
-        "telephone": C["phone_tel"],  # PENDING phone
+        "telephone": C["phone_tel"],
         "email": C["email"],
         "logo": C["site_url"] + "/img/logo-first-monarch-valet.png",
         "image": C["site_url"] + "/img/og-image.jpg",
@@ -937,6 +938,7 @@ def build(preview):
     urls = "".join(f"  <url><loc>{C['site_url']}{p}</loc><lastmod>{today}</lastmod></url>\n" for p, _ in pages())
     open(os.path.join(out, "sitemap.xml"), "w", encoding="utf-8").write(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
+    open(os.path.join(out, C["indexnow_key"] + ".txt"), "w", encoding="utf-8").write(C["indexnow_key"])
     open(os.path.join(out, "robots.txt"), "w", encoding="utf-8").write(
         "User-agent: *\nAllow: /\n\n"
         f"Sitemap: {C['site_url']}/sitemap.xml\n")

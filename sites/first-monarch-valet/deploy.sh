@@ -23,7 +23,20 @@ aws s3 sync dist/img "$BUCKET/img" --delete --cache-control "public, max-age=259
 aws s3 sync dist/video "$BUCKET/video" --delete --content-type "video/mp4" --cache-control "public, max-age=2592000"
 aws s3 cp dist/favicon.ico "$BUCKET/favicon.ico" --cache-control "public, max-age=2592000"
 aws s3 cp dist/robots.txt "$BUCKET/robots.txt" --content-type "text/plain; charset=utf-8" --cache-control "public, max-age=3600"
+KEY=$(python -c "import re;print(re.search(r'\"indexnow_key\": \"([0-9a-f]+)\"',open('build.py',encoding='utf-8').read()).group(1))")
+aws s3 cp "dist/$KEY.txt" "$BUCKET/$KEY.txt" --content-type "text/plain; charset=utf-8" --cache-control "public, max-age=86400"
 aws s3 cp dist/sitemap.xml "$BUCKET/sitemap.xml" --content-type "application/xml" --cache-control "public, max-age=3600"
 
 aws cloudfront create-invalidation --distribution-id "$DIST" --paths "/*" --query "Invalidation.Id" --output text
+# Tell IndexNow (Bing and partners) about every page in the sitemap.
+python - "$KEY" <<'PY'
+import json, re, sys, urllib.request
+urls = re.findall(r"<loc>([^<]+)</loc>", open("dist/sitemap.xml", encoding="utf-8").read())
+body = json.dumps({"host": "firstmonarchvalet.com", "key": sys.argv[1], "keyLocation": f"https://firstmonarchvalet.com/{sys.argv[1]}.txt", "urlList": urls}).encode()
+req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body, headers={"Content-Type": "application/json; charset=utf-8"})
+try:
+    print("IndexNow:", urllib.request.urlopen(req, timeout=20).status, f"({len(urls)} URLs)")
+except Exception as e:
+    print("IndexNow ping failed (site still deployed):", e)
+PY
 echo "Deployed."

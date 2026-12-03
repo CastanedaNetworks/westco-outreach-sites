@@ -3,7 +3,7 @@
 Each item is marked in the code with PENDING. Change it in the CONFIG / AREAS section of build.py and run `python3 build.py`.
 
 ## Needs the client's answer
-1. **Main phone number.** The site uses (805) 410-3997, the number on his current website. His main Google profile shows a different number. Pick one and use it everywhere (site, both Google profiles, Yelp).
+1. ~~**Main phone number.**~~ Decided 2026-12-03: (805) 410-3997 everywhere. Site done. Still to change: both Google profiles (main one shows (323) 830-0003), Yelp, GetValetParking, Instagram bio.
 2. **Target cities.** Area pages are built for the six regions his site lists today. Confirm or trim, and give any local venues/events he has worked in each, so the pages get unique local detail.
 3. **DTLA location.** The second Google profile (W 8th St, Los Angeles) is not mentioned on the site. If it is real, add a Downtown LA page and its address; if not, it should be removed or merged.
 4. **Public address.** Schema has no street address. Add one only if he wants it shown.
