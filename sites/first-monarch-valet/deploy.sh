@@ -20,6 +20,7 @@ aws s3 sync dist/css "$BUCKET/css" --delete --content-type "text/css; charset=ut
 aws s3 sync dist/js "$BUCKET/js" --delete --content-type "text/javascript; charset=utf-8" --cache-control "public, max-age=31536000, immutable"
 aws s3 sync dist/fonts "$BUCKET/fonts" --delete --content-type "font/woff2" --cache-control "public, max-age=31536000, immutable"
 aws s3 sync dist/img "$BUCKET/img" --delete --cache-control "public, max-age=2592000"
+aws s3 sync dist/video "$BUCKET/video" --delete --content-type "video/mp4" --cache-control "public, max-age=2592000"
 aws s3 cp dist/favicon.ico "$BUCKET/favicon.ico" --cache-control "public, max-age=2592000"
 aws s3 cp dist/robots.txt "$BUCKET/robots.txt" --content-type "text/plain; charset=utf-8" --cache-control "public, max-age=3600"
 aws s3 cp dist/sitemap.xml "$BUCKET/sitemap.xml" --content-type "application/xml" --cache-control "public, max-age=3600"

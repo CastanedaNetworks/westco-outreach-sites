@@ -1,4 +1,6 @@
 document.addEventListener('DOMContentLoaded',function(){
+  var v=document.querySelector('.hero video');
+  if(v&&window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause()}
   var t=document.querySelector('.navtoggle'),m=document.getElementById('menu');
   if(t&&m){t.addEventListener('click',function(){var o=m.classList.toggle('open');t.setAttribute('aria-expanded',o)})}
   var f=document.getElementById('quote-form');if(!f)return;

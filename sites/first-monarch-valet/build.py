@@ -284,7 +284,7 @@ h1{font-size:clamp(2.3rem,5vw,3.8rem)}h2{font-size:clamp(1.9rem,3.6vw,2.7rem)}h3
 section{padding:80px 0}section.alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .center{text-align:center}.center .lead{margin-left:auto;margin-right:auto}
 .hero{position:relative;min-height:78vh;display:flex;align-items:center;overflow:hidden;padding:90px 0}
-.hero .bgimg,.hero .bgimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .bgimg,.hero .bgimg img,.hero .bgimg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.hero .bgimg video{object-position:center 72%}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.82))}
 .hero .wrap{position:relative;z-index:2}
 .hero .logo{width:min(440px,80vw);margin:0 0 18px}
@@ -333,6 +333,8 @@ footer p{color:var(--muted)}.legal{border-top:1px solid #1d1d1d;margin-top:34px;
 
 JS = r"""
 document.addEventListener('DOMContentLoaded',function(){
+  var v=document.querySelector('.hero video');
+  if(v&&window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause()}
   var t=document.querySelector('.navtoggle'),m=document.getElementById('menu');
   if(t&&m){t.addEventListener('click',function(){var o=m.classList.toggle('open');t.setAttribute('aria-expanded',o)})}
   var f=document.getElementById('quote-form');if(!f)return;
@@ -486,7 +488,7 @@ def page_home(ctx):
     s = head(ctx, title, meta, [business_schema(full=True),
                                 {"@type": "WebSite", "@id": C["site_url"] + "/#website", "url": C["site_url"] + "/", "name": C["name"], "publisher": {"@id": BIZ_ID}}, faq_schema()])
     s += header(ctx, "/")
-    s += f"""<section class="hero"><div class="bgimg">{pic(ctx, "attend", eager=True, sizes="100vw")}</div><div class="wrap">
+    s += f"""<section class="hero"><div class="bgimg"><video autoplay muted loop playsinline preload="auto" poster="{ctx.A('img/hero-drone-poster.jpg')}" aria-hidden="true"><source src="{ctx.A('video/hero-drone-arrival.mp4')}" type="video/mp4"></video></div><div class="wrap">
 <picture><source type="image/webp" srcset="{ctx.A('img/logo-first-monarch-valet.webp')}"><img class="logo" src="{ctx.A('img/logo-first-monarch-valet.png')}" alt="" width="701" height="336"></picture>
 <h1>Luxury Valet Parking in <span class="gold">Southern California</span></h1>
 <p class="tag">Experience the pinnacle of luxury valet parking. Where every arrival and departure is an event in itself.</p>
@@ -889,6 +891,7 @@ def build(preview):
     shutil.copytree(os.path.join(SRC, "img"), os.path.join(out, "img"))
     shutil.copy(os.path.join(SRC, "favicon.ico"), out)
     shutil.copytree(os.path.join(SRC, "fonts"), os.path.join(out, "fonts"))
+    shutil.copytree(os.path.join(SRC, "video"), os.path.join(out, "video"))
     os.makedirs(os.path.join(out, "css")); os.makedirs(os.path.join(out, "js"))
     open(os.path.join(out, "css", "site.css"), "w", encoding="utf-8").write(CSS.strip() + "\n")
     open(os.path.join(out, "js", "site.js"), "w", encoding="utf-8").write(JS.strip() + "\n")
