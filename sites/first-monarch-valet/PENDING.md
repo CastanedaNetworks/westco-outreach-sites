@@ -10,6 +10,9 @@ Each item is marked in the code with PENDING. Change it in the CONFIG / AREAS se
 5. **Partner logos.** Morton's, Rose Bowl Game, Palm Restaurant, Lawd Golf, Picazo Events, Fogo de Chão are shown as "Trusted Partners", as on his current site. Confirm he may still show them.
 6. **Stats and history.** "10+ years", "500+ events", "50K+ vehicles", "100% satisfaction" and "founded over a decade ago" are copied from his About page. Confirm they are accurate.
 
+7a. **Diamond Bar.** The LA County page, the schema (city only) and the GBP description draft say he is based in Diamond Bar, the city on his Google profile. Confirm; and whether customers ever visit 1687 Cliffbranch Dr (if not, hide it on Google and set a service area).
+7b. **FAQ numbers.** The FAQ avoids prices and insurance amounts. Ask for a typical price range and his coverage amount; competitors publish both.
+
 ## Needs setup (Louis)
 7. **Ticket / SMS / admin app.** The current domain also runs his valet ticket app (customer SMS ticket links, admin and employee logins, SMS consent and legal pages). Before the domain moves, give that app its own address (for example app.firstmonarchvalet.com) and put it in place of BOLT_APP_ORIGIN in `_redirects` (and in build.py), so those links keep working.
 8. **Contact form key.** Paste the public Supabase anon key from the current site build into `supabase_anon_key` in build.py so quote requests also land in his existing inquiries table. Without it, the form still sends to his Make.com webhook.

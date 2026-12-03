@@ -118,7 +118,9 @@ SERVICES = [
 # PENDING: client to confirm which regions/cities to target. These are the areas his current site lists.
 AREAS = [
     {"slug": "los-angeles-county", "name": "Los Angeles County", "short": "Los Angeles", "detail": "Full Coverage",
-     "cities": ["Beverly Hills", "West Hollywood", "Santa Monica"], "photo": "eastangel"},
+     "cities": ["Diamond Bar", "Pasadena", "Pomona", "West Covina", "Walnut", "Beverly Hills", "West Hollywood", "Santa Monica"], "photo": "eastangel",
+     # PENDING: confirm Diamond Bar is his base (it is the city on his Google profile).
+     "note": "First Monarch Valet is based in Diamond Bar, so events across the San Gabriel Valley, from Pasadena to Pomona, are close to home. We cover the Westside, Beverly Hills and the rest of Los Angeles County just the same."},
     {"slug": "orange-county", "name": "Orange County", "short": "Orange County", "detail": "Full Coverage",
      "cities": ["Newport Beach", "Irvine", "Laguna Beach"], "photo": "estate"},
     {"slug": "inland-empire", "name": "Riverside & San Bernardino Counties", "short": "the Inland Empire", "detail": "Full Coverage",
@@ -146,8 +148,29 @@ TESTIMONIALS = [
     ("Javier Abundis", "Quick, organized, and professional. Made arrival and departure smooth with no hassle. Great overall experience."),
 ]
 
+PARTNERS = ["Morton's The Steakhouse", "Rose Bowl Game", "The Palm Restaurant", "Lawd Golf", "Picazo Events", "Fogo de Chão"]
+
+# Answers use only facts from his own site. PENDING: add pricing and insurance amounts when he provides them.
+FAQS = [
+    ("What areas do you serve?",
+     "All of Southern California: Los Angeles County, Orange County, Riverside and San Bernardino Counties, San Diego, and Palm Springs and the Coachella Valley. We also work events in Las Vegas."),
+    ("What kinds of events do you work?",
+     "Corporate events, weddings, galas, quinceañeras, birthday parties, anniversaries, holiday events and private parties. We also provide ongoing valet for hotels and restaurants, and parking management for residential and commercial properties."),
+    ("Can you valet at a private home?",
+     "Yes. Many of our events are at private residences and gated estates. We plan where cars will be parked ahead of time so the street and driveway stay clear."),
+    ("Are your valet attendants insured?",
+     "Yes. First Monarch Valet is fully insured and bonded, and every attendant goes through a background check and vehicle handling training."),
+    ("Are you available on weekends and late nights?",
+     "Yes. Valet service is available 24/7, including weekends and holidays. Our office is open Monday to Friday, 9 AM to 6 PM."),
+    ("Do you offer ongoing valet for restaurants and hotels?",
+     "Yes. We offer long-term contracts with a dedicated team and branded uniforms for hotels, restaurants and venues."),
+    ("How do I get a quote?",
+     "Send the quote form with your date, location and expected guest count, or call us. We respond within 24 hours."),
+]
+
+
 SERVED_LINE = ("We proudly serve Los Angeles County, Orange County, San Diego, Riverside County, San Bernardino County, "
-               "Palm Springs, Palm Desert, Rancho Mirage, La Quinta, Indio, Coachella, Beverly Hills, West Hollywood, "
+               "Diamond Bar, Pasadena, Palm Springs, Palm Desert, Rancho Mirage, La Quinta, Indio, Coachella, Beverly Hills, West Hollywood, "
                "Santa Monica, Newport Beach, Irvine, Laguna Beach, and surrounding areas.")
 
 # --------------------------------------------------------------------------
@@ -221,7 +244,9 @@ def business_schema(full=False):
     if full:
         d["hasOfferCatalog"] = {"@type": "OfferCatalog", "name": "Valet parking services", "itemListElement": [
             {"@type": "Offer", "itemOffered": {"@type": "Service", "name": s["name"], "description": s["desc"]}} for s in SERVICES]}
-    # PENDING: add "address" once the client confirms which address (if any) to show publicly.
+    # City only, matching his Google profile (Diamond Bar). No street address: PENDING whether customers visit it.
+    d["address"] = {"@type": "PostalAddress", "addressLocality": "Diamond Bar", "addressRegion": "CA",
+                    "postalCode": "91765", "addressCountry": "US"}
     return d
 
 
@@ -452,7 +477,7 @@ def page_home(ctx):
     title = "First Monarch Valet | Luxury Valet Parking in Southern California"
     meta = "Luxury valet parking for events, venues, hotels and private clients. Professional, insured and available 24/7 in LA County, Orange County, San Diego & Las Vegas."
     s = head(ctx, title, meta, [business_schema(full=True),
-                                {"@type": "WebSite", "@id": C["site_url"] + "/#website", "url": C["site_url"] + "/", "name": C["name"], "publisher": {"@id": BIZ_ID}}])
+                                {"@type": "WebSite", "@id": C["site_url"] + "/#website", "url": C["site_url"] + "/", "name": C["name"], "publisher": {"@id": BIZ_ID}}, faq_schema()])
     s += header(ctx, "/")
     s += f"""<section class="hero"><div class="bgimg">{pic(ctx, "attend", eager=True, sizes="100vw")}</div><div class="wrap">
 <img class="logo" src="{ctx.A('img/logo-first-monarch-valet.png')}" alt="" width="701" height="336" fetchpriority="high">
@@ -492,7 +517,7 @@ We exist for those who expect more, for those who see luxury as a way of life. B
 <section><div class="wrap">
 <h2 class="center">Trusted <span class="gold">Partners</span></h2>
 <!-- PENDING: confirm with the client that each partner logo is a current client/venue he may show -->
-<div class="partners" style="margin-top:28px">{"".join(f'<div><img src="{ctx.A(f"img/partners/partner-{i}.png")}" alt="Partner logo" loading="lazy"></div>' for i in range(1, 7))}</div>
+<div class="partners" style="margin-top:28px">{"".join(f'<div><img src="{ctx.A(f"img/partners/partner-{i}.png")}" alt="{e(n)} logo" loading="lazy"></div>' for i, n in enumerate(PARTNERS, 1))}</div>
 </div></section>
 
 <section class="alt"><div class="wrap">
@@ -530,6 +555,7 @@ We exist for those who expect more, for those who see luxury as a way of life. B
 <p><a href="{C['google_review']}" rel="noopener">Leave us a Google review &rarr;</a></p>
 </div></section>
 """
+    s += faq_section(ctx)
     s += cta(ctx)
     s += footer(ctx)
     return s
@@ -552,6 +578,7 @@ def page_services(ctx):
 <div class="photos" style="grid-template-columns:repeat(4,1fr);margin-top:24px">{pic(ctx, "entrance")}{pic(ctx, "eastangel")}{pic(ctx, "estate")}{pic(ctx, "quince")}</div></div></section>
 <section><div class="wrap center"><h2>Custom Solutions</h2><p class="lead" style="margin:0 auto 20px">Don't see exactly what you're looking for? We specialize in creating bespoke valet services tailored to your specific requirements.</p>
 <a class="btn ghost" href="{ctx.L('/contact/')}">Contact us for a custom quote</a></div></section>"""
+    s += faq_section(ctx)
     s += cta(ctx, "Ready to Book Our <span class=gold>Services?</span>", "Get in touch with our team to discuss your requirements and receive a personalized quote.", "Request a Quote")
     s += footer(ctx)
     return s
@@ -566,7 +593,7 @@ def page_service(ctx, sv):
     a, b = sv["photos"]
     s += f"""<section class="pagehead"><div class="wrap">{crumbs(ctx, [("Home", "/"), ("Services", "/services/"), (sv["name"], path)])}
 <h1>{e(sv["h1"])}</h1><p class="lead">{e(sv["desc"])}</p>
-<div class="ctas"><a class="btn" href="{ctx.L('/contact/')}?type={sv['form']}">Request a Quote</a>{phone_link("btn ghost", "Call " + C["phone_display"])}</div></div></section>
+<div class="ctas"><a class="btn" href="#quote">Request a Quote</a>{phone_link("btn ghost", "Call " + C["phone_display"])}</div></div></section>
 <section><div class="wrap split"><div>
 <h2>What's <span class="gold">included</span></h2>
 <ul class="ticks">{"".join(f"<li>{e(x)}</li>" for x in sv["bullets"])}</ul>
@@ -582,7 +609,8 @@ def page_service(ctx, sv):
 <section class="alt"><div class="wrap"><h2>What Clients Are <span class="gold">Saying</span></h2><div style="margin-top:24px">{reviews_block(TESTIMONIALS[:6])}</div></div></section>
 <section><div class="wrap"><h2>More <span class="gold">services</span></h2><div class="grid g3" style="margin-top:24px">{services_cards(ctx, exclude=sv["key"])}</div></div></section>
 """
-    s += cta(ctx, "Ready to Book Our <span class=gold>Services?</span>", "Get in touch with our team to discuss your requirements and receive a personalized quote.", "Request a Quote")
+    s += quote_section(ctx, f"Get a quote for <span class=gold>{e(sv['name'].lower())}</span>",
+                       "Tell us the date, location and guest count and we'll put together a plan and a personalized quote.", sv["form"])
     s += footer(ctx)
     return s
 
@@ -616,10 +644,10 @@ def page_area(ctx, ar):
 <section class="pagehead"><div class="wrap">{crumbs(ctx, [("Home", "/"), ("Service Areas", "/service-areas/"), (ar["name"], path)])}
 <h1>Valet Parking in <span class="gold">{e(ar["name"])}</span></h1>
 <p class="lead">First Monarch Valet provides luxury valet parking and parking management in {e(ar["short"])}: {e(ar["detail"]).lower()}, with the same level of care and professionalism at every event, regardless of scale.</p>
-<div class="ctas"><a class="btn" href="{ctx.L('/contact/')}">Request a Quote</a>{phone_link("btn ghost", "Call " + C["phone_display"])}</div></div></section>
+<div class="ctas"><a class="btn" href="#quote">Request a Quote</a>{phone_link("btn ghost", "Call " + C["phone_display"])}</div></div></section>
 <section><div class="wrap split"><div>
 <h2>Areas we cover in <span class="gold">{e(ar["short"])}</span></h2>
-<ul class="ticks">{"".join(f"<li>{e(c)}</li>" for c in ar["cities"])}</ul>
+{f'<p>{e(ar["note"])}</p>' if ar.get("note") else ""}<ul class="ticks">{"".join(f"<li>{e(c)}</li>" for c in ar["cities"])}</ul>
 <p style="margin-top:20px">Whether your event is in a busy metropolitan setting or a private desert venue, our team is fully prepared to deliver professional valet parking management across Southern California and beyond.</p>
 <h3 style="margin-top:26px">Services available</h3>
 <ul class="ticks">{"".join(f'<li><a href="{ctx.L("/services/" + x["slug"] + "/") if x["page"] else ctx.L("/services/#" + x["key"])}">{e(x["name"])}</a></li>' for x in SERVICES)}</ul>
@@ -629,7 +657,8 @@ def page_area(ctx, ar):
 <section><div class="wrap"><h2>What Clients Are <span class="gold">Saying</span></h2><div style="margin-top:24px">{reviews_block(TESTIMONIALS[:6])}</div></div></section>
 <section class="alt"><div class="wrap"><h2>Other <span class="gold">service areas</span></h2><div class="grid g3 areas" style="margin-top:24px">{area_cards(ctx)}</div></div></section>
 """
-    s += cta(ctx)
+    s += quote_section(ctx, f"Get a quote in <span class=gold>{e(ar['short'])}</span>",
+                       f"Planning an event in {ar['short']}? Tell us the date, venue and guest count and we'll send a personalized quote.")
     s += footer(ctx)
     return s
 
@@ -671,31 +700,56 @@ def page_about(ctx):
     return s
 
 
+FORM_OPTS = [("", "Select an event type"), ("corporate", "Corporate Event"), ("wedding", "Wedding"), ("private", "Private Party"),
+             ("hotel", "Hotel/Restaurant"), ("parking", "Parking Management"), ("other", "Other")]
+
+
+def quote_form(ctx, preset=""):
+    prev = ' data-preview="1"' if ctx.preview else ""
+    cfg = json.dumps({"webhook": C["make_webhook"], "supabaseUrl": C["supabase_url"] if C["supabase_anon_key"] else "", "supabaseKey": C["supabase_anon_key"]})
+    opts = "".join(f'<option value="{v}"{" selected" if v == preset and v else ""}>{n}</option>' for v, n in FORM_OPTS)
+    return f"""<form id="quote-form"{prev}>
+<div class="row"><div><label for="f-name">Name</label><input id="f-name" name="name" placeholder="Your full name" required autocomplete="name"></div>
+<div><label for="f-email">Email</label><input id="f-email" name="email" type="email" placeholder="your.email@example.com" required autocomplete="email"></div></div>
+<div class="row"><div><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+<div><label for="f-type">Event Type</label><select id="f-type" name="eventType" required>{opts}</select></div></div>
+<label for="f-date">Event Date</label><input id="f-date" name="eventDate" type="date">
+<label for="f-msg">Message</label><textarea id="f-msg" name="message" rows="4" placeholder="Tell us about your event and requirements..."></textarea>
+<button class="btn" type="submit">Send Message</button>
+<div class="formmsg" id="formmsg" role="status" aria-live="polite"></div>
+</form><script>window.FMV_FORM={cfg};</script>"""
+
+
+def quote_section(ctx, heading, sub, preset=""):
+    return f"""<section class="cta" id="quote"><div class="wrap split" style="align-items:start;text-align:left">
+<div><h2>{heading}</h2><p class="lead">{sub}</p>
+<p>Prefer to talk? {phone_link()} &middot; available 24/7. We respond to every request within 24 hours.</p></div>
+<div class="card"><h3 style="margin-top:0">Request a Quote</h3>{quote_form(ctx, preset)}</div>
+</div></section>"""
+
+
+def faq_section(ctx, items=FAQS):
+    qa = "".join(f'<div class="card"><h3>{e(q)}</h3><p>{e(a)}</p></div>' for q, a in items)
+    return f"""<section><div class="wrap"><p class="eyebrow">FAQ</p><h2>Frequently Asked <span class="gold">Questions</span></h2>
+<div class="grid g2" style="margin-top:26px">{qa}</div></div></section>"""
+
+
+def faq_schema(items=FAQS):
+    return {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in items]}
+
+
 def page_contact(ctx):
     title = "Contact First Monarch Valet | Request a Valet Quote"
     meta = "Request a quote for valet parking at your event, venue, hotel or restaurant. Call or email First Monarch Valet. Valet service available 24/7 across Southern California."
     nodes = [business_schema(), breadcrumbs([("Home", "/"), ("Contact", "/contact/")]),
              {"@type": "ContactPage", "url": C["site_url"] + "/contact/", "about": {"@id": BIZ_ID}}]
     s = head(ctx, title, meta, nodes) + header(ctx, "/contact/")
-    opts = [("", "Select an event type"), ("corporate", "Corporate Event"), ("wedding", "Wedding"), ("private", "Private Party"),
-            ("hotel", "Hotel/Restaurant"), ("parking", "Parking Management"), ("other", "Other")]
-    prev = ' data-preview="1"' if ctx.preview else ""
-    cfg = json.dumps({"webhook": C["make_webhook"], "supabaseUrl": C["supabase_url"] if C["supabase_anon_key"] else "", "supabaseKey": C["supabase_anon_key"]})
     s += f"""<section class="pagehead"><div class="wrap">{crumbs(ctx, [("Home", "/"), ("Contact", "/contact/")])}
 <h1>Contact <span class="gold">Us</span></h1>
 <p class="lead">Ready to elevate your event with first-class valet service? Get in touch with us today.</p></div></section>
 <section><div class="wrap split" style="align-items:start">
 <div class="card"><h2 style="font-size:1.9rem">Request a Quote</h2>
-<form id="quote-form"{prev}>
-<div class="row"><div><label for="f-name">Name</label><input id="f-name" name="name" placeholder="Your full name" required autocomplete="name"></div>
-<div><label for="f-email">Email</label><input id="f-email" name="email" type="email" placeholder="your.email@example.com" required autocomplete="email"></div></div>
-<div class="row"><div><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
-<div><label for="f-type">Event Type</label><select id="f-type" name="eventType" required>{"".join(f'<option value="{v}">{n}</option>' for v, n in opts)}</select></div></div>
-<label for="f-date">Event Date</label><input id="f-date" name="eventDate" type="date">
-<label for="f-msg">Message</label><textarea id="f-msg" name="message" rows="5" placeholder="Tell us about your event and requirements..."></textarea>
-<button class="btn" type="submit">Send Message</button>
-<div class="formmsg" id="formmsg" role="status" aria-live="polite"></div>
-</form></div>
+{quote_form(ctx)}</div>
 <div><h2 style="font-size:1.9rem">Get in <span class="gold">Touch</span></h2>
 <dl class="info">
 <dt>Phone</dt><dd>{phone_link()}<small>{e(C['hours_note'])}</small></dd>
@@ -706,7 +760,7 @@ def page_contact(ctx):
 </dl>
 <div style="margin-top:24px">{pic(ctx, "attend")}</div></div>
 </div></section>
-<script>window.FMV_FORM={cfg};</script>"""
+"""
     s += footer(ctx)
     return s
 
