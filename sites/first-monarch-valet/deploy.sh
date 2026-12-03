@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Deploy firstmonarchvalet.com: S3 bucket firstmonarchvalet-site behind CloudFront.
+# Rebuilds dist/ from build.py, uploads with per-type Cache-Control, invalidates pages.
+# Run from this folder: ./deploy.sh
+# _headers and _redirects are Netlify files and are not uploaded; on CloudFront the
+# router function (firstmonarchvalet-router) handles clean URLs, and the Bolt app
+# paths (/ticket/*, /admin, ...) get their own cache behaviors pointed at the app's origin.
+set -euo pipefail
+cd "$(dirname "$0")"
+export MSYS_NO_PATHCONV=1
+BUCKET=s3://firstmonarchvalet-site
+DIST=${FMV_DIST:-E3PQ6PZUHBT9MN}
+
+python build.py
+
+aws s3 sync dist "$BUCKET" --delete --exclude "*" --include "*.html" \
+  --content-type "text/html; charset=utf-8" --cache-control "public, max-age=0, must-revalidate"
+aws s3 sync dist/css "$BUCKET/css" --delete --content-type "text/css; charset=utf-8" --cache-control "public, max-age=604800"
+aws s3 sync dist/js "$BUCKET/js" --delete --content-type "text/javascript; charset=utf-8" --cache-control "public, max-age=604800"
+aws s3 sync dist/img "$BUCKET/img" --delete --cache-control "public, max-age=2592000"
+aws s3 cp dist/favicon.ico "$BUCKET/favicon.ico" --cache-control "public, max-age=2592000"
+aws s3 cp dist/robots.txt "$BUCKET/robots.txt" --content-type "text/plain; charset=utf-8" --cache-control "public, max-age=3600"
+aws s3 cp dist/sitemap.xml "$BUCKET/sitemap.xml" --content-type "application/xml" --cache-control "public, max-age=3600"
+
+aws cloudfront create-invalidation --distribution-id "$DIST" --paths "/*" --query "Invalidation.Id" --output text
+echo "Deployed."
